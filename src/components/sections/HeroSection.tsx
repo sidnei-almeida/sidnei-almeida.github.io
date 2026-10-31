@@ -111,16 +111,8 @@ export function HeroSection({ compactFoot = false }: { compactFoot?: boolean }) 
           initial={reduceMotion ? false : 'hidden'}
           animate="visible"
           variants={heroImageVariant}
-          className="relative flex min-h-[340px] items-end justify-center overflow-hidden bg-panel-elevated/70 sm:min-h-[380px] lg:h-full lg:min-h-0"
+          className="relative flex min-h-[340px] items-end justify-center overflow-hidden bg-canvas sm:min-h-[380px] lg:h-full lg:min-h-0"
         >
-          <div
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_55%_100%,rgba(255,255,255,0.04)_0%,transparent_60%)]"
-            aria-hidden
-          />
-          <div
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-panel-elevated to-transparent"
-            aria-hidden
-          />
           <HeroPortrait alt={t.hero.portraitAlt} />
         </motion.div>
 
