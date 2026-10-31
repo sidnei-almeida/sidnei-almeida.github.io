@@ -2,6 +2,7 @@ import { AnimatePresence } from 'framer-motion';
 import { BrowserRouter, Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom';
 import { PageTransition } from './components/motion/PageTransition';
 import { PageShell } from './components/layout/PageShell';
+import { ProjectDetailModal } from './components/project/ProjectDetailModal';
 import { I18nProvider } from './i18n/I18nProvider';
 import { ContactPage } from './pages/ContactPage';
 import { Home } from './pages/Home';
@@ -20,6 +21,7 @@ function AppLayout() {
           <Outlet />
         </PageTransition>
       </AnimatePresence>
+      <ProjectDetailModal />
     </PageShell>
   );
 }

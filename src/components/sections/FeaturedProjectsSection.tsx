@@ -31,7 +31,7 @@ export function FeaturedProjectsSection() {
             <motion.div variants={fadeUpItem}>
               <Link
                 to="/projects"
-                className="inline-flex shrink-0 items-center text-[11px] uppercase tracking-label text-ink-label opacity-70 transition-opacity duration-150 hover:text-accent hover:opacity-100"
+                className="inline-flex shrink-0 items-center whitespace-nowrap text-[11px] uppercase tracking-label text-ink-label opacity-70 transition-opacity duration-150 hover:text-accent hover:opacity-100"
               >
                 <span className="mr-2.5 inline-block h-px w-4 bg-accent" />
                 {t.projects.viewMore}
@@ -40,9 +40,12 @@ export function FeaturedProjectsSection() {
           </div>
         </SectionReveal>
 
-        <SectionReveal variants={cardStaggerContainer} className="grid w-full grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {projects.map((project) => (
-            <FeaturedProjectCard key={project.id} project={project} animated />
+        <SectionReveal variants={cardStaggerContainer} className="grid w-full grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+          {projects.map((project, index) => (
+            // Between md and xl the grid has two columns; the lead project spans both so three cards never leave an orphan.
+            <div key={project.id} className={index === 0 ? 'md:col-span-2 xl:col-span-1' : undefined}>
+              <FeaturedProjectCard project={project} animated />
+            </div>
           ))}
         </SectionReveal>
       </div>

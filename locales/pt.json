@@ -86,7 +86,21 @@
     "liveDemoAria": "Demo ao vivo de {title}",
     "sourceAria": "Código de {title}",
     "openProjectAria": "Abrir {title}",
-    "screenshotAlt": "Captura de {title}"
+    "screenshotAlt": "Captura de {title}",
+    "details": "Detalhes",
+    "detailsAria": "Ver detalhes de {title}",
+    "close": "Fechar",
+    "closeAria": "Fechar detalhes do projeto",
+    "overview": "Visão geral",
+    "highlights": "Destaques",
+    "stack": "Stack",
+    "atAGlance": "Em resumo",
+    "links": "Links",
+    "prevProject": "Projeto anterior",
+    "nextProject": "Próximo projeto",
+    "counter": "{index} / {total}",
+    "openDemo": "Abrir demo ao vivo",
+    "viewSource": "Ver código no GitHub"
   },
   "resume": {
     "label": "Currículo",

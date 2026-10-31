@@ -66,7 +66,7 @@ export function ProjectsPage() {
             <SectionReveal
               key={activeFilter}
               variants={cardStaggerContainer}
-              className="mt-10 grid w-full grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
+              className="mt-10 grid w-full grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3"
             >
               {visibleProjects.map((project) => (
                 <FeaturedProjectCard key={project.id} project={project} animated />

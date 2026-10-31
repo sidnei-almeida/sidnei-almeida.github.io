@@ -86,7 +86,21 @@
     "liveDemoAria": "Live demo for {title}",
     "sourceAria": "Source code for {title}",
     "openProjectAria": "Open {title}",
-    "screenshotAlt": "{title} screenshot"
+    "screenshotAlt": "{title} screenshot",
+    "details": "Details",
+    "detailsAria": "View details for {title}",
+    "close": "Close",
+    "closeAria": "Close project details",
+    "overview": "Overview",
+    "highlights": "Highlights",
+    "stack": "Stack",
+    "atAGlance": "At a glance",
+    "links": "Links",
+    "prevProject": "Previous project",
+    "nextProject": "Next project",
+    "counter": "{index} / {total}",
+    "openDemo": "Open live demo",
+    "viewSource": "View source on GitHub"
   },
   "resume": {
     "label": "Résumé",
