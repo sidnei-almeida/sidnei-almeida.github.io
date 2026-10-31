@@ -16,7 +16,7 @@ export function SectionReveal({
   once = true,
 }: SectionRevealProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once, amount: 0.12, margin: '-50px 0px' });
+  const inView = useInView(ref, { once, amount: 0.08, margin: '0px 0px -32px 0px' });
   const reduceMotion = useReducedMotion();
 
   return (
