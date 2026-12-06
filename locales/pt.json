@@ -297,10 +297,10 @@
     "name": "Nome",
     "email": "E-mail",
     "phone": "WhatsApp (opcional)",
-    "phonePlaceholder": "(54) 99999-9999",
+    "phonePlaceholder": "+55 54 99999-9999",
     "service": "O que você precisa?",
     "servicePlaceholder": "Escolha uma opção",
-    "serviceOther": "Outro / ainda não sei",
+    "serviceOther": "Ainda não sei",
     "message": "Conte sobre o projeto",
     "namePlaceholder": "Seu nome",
     "emailPlaceholder": "seu@email.com",
@@ -308,7 +308,16 @@
     "sending": "Enviando…",
     "submit": "Enviar pedido",
     "success": "Pedido enviado. Respondo em breve.",
-    "error": "Erro ao enviar. Tente novamente."
+    "error": "Erro ao enviar. Tente novamente.",
+    "serviceOptions": [
+      "IA e automação",
+      "Agentes de IA e sistemas RAG",
+      "Plataformas de negócio e sistemas de gestão",
+      "Aplicações web",
+      "Dashboards de dados e analytics",
+      "Visão computacional",
+      "Software sob medida"
+    ]
   },
   "whatsapp": {
     "fabLabel": "Conversar no WhatsApp",

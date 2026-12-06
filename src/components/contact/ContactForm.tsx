@@ -1,8 +1,8 @@
-import { Send } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { profile } from '../../data/profile';
-import { services } from '../../data/services';
 import { useTranslation } from '../../i18n/useTranslation';
+import { Select } from '../ui/Select';
 
 type FormStatus = 'idle' | 'sending' | 'success' | 'error';
 
@@ -37,9 +37,11 @@ export function ContactForm() {
     }
   }
 
+  const busy = status === 'sending';
+
   return (
-    <form onSubmit={handleSubmit} className="contact-x1-form flex flex-col gap-5">
-      <div>
+    <form onSubmit={handleSubmit} className="contact-x1-form grid gap-x-10 gap-y-9 sm:grid-cols-2">
+      <div className="contact-x1-form__group">
         <label htmlFor="contact-name" className="contact-x1-form__label">
           {t.contactForm.name}
         </label>
@@ -51,11 +53,11 @@ export function ContactForm() {
           autoComplete="name"
           placeholder={t.contactForm.namePlaceholder}
           className="contact-x1-form__field"
-          disabled={status === 'sending'}
+          disabled={busy}
         />
       </div>
 
-      <div>
+      <div className="contact-x1-form__group">
         <label htmlFor="contact-email" className="contact-x1-form__label">
           {t.contactForm.email}
         </label>
@@ -67,11 +69,11 @@ export function ContactForm() {
           autoComplete="email"
           placeholder={t.contactForm.emailPlaceholder}
           className="contact-x1-form__field"
-          disabled={status === 'sending'}
+          disabled={busy}
         />
       </div>
 
-      <div>
+      <div className="contact-x1-form__group">
         <label htmlFor="contact-phone" className="contact-x1-form__label">
           {t.contactForm.phone}
         </label>
@@ -80,41 +82,30 @@ export function ContactForm() {
           type="tel"
           name="phone"
           autoComplete="tel"
+          inputMode="tel"
           placeholder={t.contactForm.phonePlaceholder}
           className="contact-x1-form__field"
-          disabled={status === 'sending'}
+          disabled={busy}
         />
       </div>
 
-      <div>
+      <div className="contact-x1-form__group">
         <label htmlFor="contact-service" className="contact-x1-form__label">
           {t.contactForm.service}
         </label>
-        <select
+        <Select
           id="contact-service"
           name="service"
           required
-          defaultValue=""
-          className="contact-x1-form__field contact-x1-form__field--select"
-          disabled={status === 'sending'}
-        >
-          <option value="" disabled>
-            {t.contactForm.servicePlaceholder}
-          </option>
-          {services.map((service, index) => {
-            const title = t.services.items[index]?.title ?? service.id;
-            // Submitted as the visible label, so the Formspree e-mail reads naturally
-            return (
-              <option key={service.id} value={title}>
-                {title}
-              </option>
-            );
-          })}
-          <option value={t.contactForm.serviceOther}>{t.contactForm.serviceOther}</option>
-        </select>
+          placeholder={t.contactForm.servicePlaceholder}
+          // Submitted as the visible label, so the Formspree e-mail reads naturally
+          options={[...t.contactForm.serviceOptions, t.contactForm.serviceOther].map((option) => ({ value: option, label: option }))}
+          className="contact-x1-form__field"
+          disabled={busy}
+        />
       </div>
 
-      <div>
+      <div className="contact-x1-form__group sm:col-span-2">
         <label htmlFor="contact-message" className="contact-x1-form__label">
           {t.contactForm.message}
         </label>
@@ -122,30 +113,29 @@ export function ContactForm() {
           id="contact-message"
           name="message"
           required
-          rows={6}
+          rows={5}
           placeholder={t.contactForm.messagePlaceholder}
           className="contact-x1-form__field contact-x1-form__field--textarea"
-          disabled={status === 'sending'}
+          disabled={busy}
         />
       </div>
 
-      <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between">
-        <button
-          type="submit"
-          className="contact-x1-form__submit h-12 w-full sm:w-auto"
-          disabled={status === 'sending'}
-        >
-          <Send className="h-4 w-4" strokeWidth={2} />
-          {status === 'sending' ? t.contactForm.sending : t.contactForm.submit}
+      <div className="flex flex-col gap-5 sm:col-span-2 sm:flex-row sm:items-center sm:gap-8">
+        <button type="submit" className="contact-x1-form__submit group h-12 w-full sm:w-auto" disabled={busy} aria-busy={busy}>
+          {busy && <span className="contact-x1-form__pending" aria-hidden />}
+          {busy ? t.contactForm.sending : t.contactForm.submit}
+          {!busy && (
+            <ArrowRight className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-1" strokeWidth={1.5} aria-hidden />
+          )}
         </button>
 
         {status === 'success' && (
-          <p className="text-[14px] font-medium text-[#15803D]" role="status">
+          <p className="contact-x1-form__status" role="status">
             {t.contactForm.success}
           </p>
         )}
         {status === 'error' && (
-          <p className="text-[14px] font-medium text-[#B91C1C]" role="alert">
+          <p className="contact-x1-form__status contact-x1-form__status--error" role="alert">
             {t.contactForm.error}
           </p>
         )}

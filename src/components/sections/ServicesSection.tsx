@@ -31,7 +31,7 @@ export function ServicesSection() {
         </SectionReveal>
 
 
-        <SectionReveal variants={cardStaggerContainer} className="mt-16 w-full border-b border-line lg:mt-24">
+        <SectionReveal variants={cardStaggerContainer} className="mt-16 w-full lg:mt-24">
           {services.map((service, index) => {
             const copy = t.services.items[index];
             if (!copy) return null;
@@ -40,7 +40,7 @@ export function ServicesSection() {
               <motion.article
                 key={service.id}
                 variants={fadeUpItem}
-                className="group grid gap-5 border-t border-line py-10 transition-colors duration-500 hover:bg-white/[0.012] lg:grid-cols-12 lg:gap-8 lg:py-12"
+                className="group grid gap-5 border-t border-line py-10 transition-colors duration-500 hover:bg-white/[0.012] lg:grid-cols-12 lg:gap-8 lg:py-12 last:pb-0"
               >
                 <div className="lg:col-span-6">
                   <p className="type-mono mb-5 text-ink-label">{String(index + 1).padStart(2, '0')}</p>
@@ -64,7 +64,7 @@ export function ServicesSection() {
                     {copy.examples.map((example) => (
                       <li
                         key={example}
-                        className="border-b border-line py-3 text-[15px] leading-snug text-ink-secondary"
+                        className="border-b border-line py-3 last:border-b-0 last:pb-0 text-[15px] leading-snug text-ink-secondary"
                       >
                         {example}
                       </li>

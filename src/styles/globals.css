@@ -68,6 +68,59 @@
     scroll-behavior: smooth;
     scroll-padding-top: 88px;
     background-color: var(--color-bg);
+    /* Browser defaults brought into the system */
+    -webkit-tap-highlight-color: transparent;
+    accent-color: var(--color-status-amber);
+    caret-color: #f2f2f2;
+    scrollbar-width: thin;
+    scrollbar-color: #3a3a3a #0a0a0a;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0a0a0a;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border: 3px solid #0a0a0a;
+    border-radius: 0;
+    background: #3a3a3a;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #5a5a5a;
+  }
+
+  /* Default focus ring (components with their own keep theirs) */
+  :focus-visible {
+    outline: 1px solid #f2f2f2;
+    outline-offset: 3px;
+  }
+
+  /* Autofill: no light-blue or yellow fill */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill {
+    -webkit-text-fill-color: #fff;
+    caret-color: #f2f2f2;
+    -webkit-box-shadow: 0 0 0 1000px #0a0a0a inset;
+    transition: background-color 9999s;
+  }
+
+  input[type='search']::-webkit-search-cancel-button,
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  textarea::-webkit-resizer {
+    background: transparent;
   }
 
   body {
@@ -102,8 +155,10 @@
     @apply page-container;
   }
 
+  /* Each section opens with its own rule; half of this is the gap between
+     one section's content and the next rule (about 144px on desktop). */
   .section-pad {
-    @apply py-20 lg:py-28;
+    @apply py-14 lg:py-[72px];
   }
 
   .hero-surface,
@@ -330,94 +385,278 @@
     }
   }
 
-  /* ---------- Contact form ---------- */
+  /* ---------- Contact form ----------
+     Editorial fields: a single rule underneath, no boxes. Focus whitens the
+     rule and the label and shows a small amber marker; a field the visitor
+     has left invalid keeps the marker and an amber rule. */
+  .contact-x1-form__group {
+    min-width: 0;
+  }
+
   .contact-x1-form__label {
-    display: block;
-    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    margin-bottom: 6px;
     font-family: var(--font-sans);
-    font-size: 11.5px;
+    font-size: 11px;
     letter-spacing: 0.22em;
     text-transform: uppercase;
     color: #8c8c8c;
+    transition: color 0.3s var(--ease-smooth);
+  }
+
+  .contact-x1-form__label::before {
+    content: '';
+    height: 5px;
+    width: 0;
+    margin-right: 0;
+    background-color: var(--color-status-amber);
+    transition:
+      width 0.3s var(--ease-smooth),
+      margin-right 0.3s var(--ease-smooth);
+  }
+
+  .contact-x1-form__group:focus-within .contact-x1-form__label {
+    color: #f2f2f2;
+  }
+
+  .contact-x1-form__group:focus-within .contact-x1-form__label::before,
+  .contact-x1-form__group:has(:user-invalid) .contact-x1-form__label::before {
+    width: 5px;
+    margin-right: 8px;
   }
 
   .contact-x1-form__field {
     width: 100%;
-    border: 1px solid var(--color-line-soft);
-    border-radius: 2px;
-    background-color: #0a0a0a;
-    padding: 12px 14px;
-    font-size: 16px;
+    border: 0;
+    border-bottom: 1px solid var(--color-line-soft);
+    border-radius: 0;
+    background-color: transparent;
+    padding: 10px 0 12px;
+    font-size: 17px;
     line-height: 1.5;
     color: #fff;
-    transition:
-      border-color 0.3s var(--ease-smooth),
-      box-shadow 0.3s var(--ease-smooth);
+    transition: border-color 0.3s var(--ease-smooth);
   }
 
   .contact-x1-form__field::placeholder {
-    color: #6b6b6b;
+    color: #5a5a5a;
+  }
+
+  .contact-x1-form__field:hover:not(:disabled) {
+    border-bottom-color: #6b6b6b;
   }
 
   .contact-x1-form__field:focus {
-    border-color: var(--color-accent);
+    border-bottom-color: #f2f2f2;
     outline: none;
-    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.12);
+  }
+
+  .contact-x1-form__field:user-invalid {
+    border-bottom-color: var(--color-status-amber);
   }
 
   .contact-x1-form__field:disabled {
-    opacity: 0.6;
+    opacity: 0.5;
   }
 
   .contact-x1-form__field--textarea {
-    min-height: 150px;
+    min-height: 132px;
     resize: vertical;
   }
 
-  .contact-x1-form__field--select {
-    appearance: none;
-    padding-right: 40px;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%238C8C8C' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 14px center;
+  /* ---------- Dropdown (components/ui/Select.tsx) ----------
+     One look for every dropdown: dark list, charcoal hover, amber marker on
+     the chosen option. The trigger takes its field style from the caller. */
+  .ui-select {
+    position: relative;
   }
 
-  .contact-x1-form__field--select:invalid {
-    color: #6b6b6b;
+  .ui-select__trigger {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    text-align: left;
+    cursor: pointer;
   }
 
-  .contact-x1-form__field--select option {
-    background-color: #111;
+  .ui-select__trigger:focus-visible {
+    outline: none;
+  }
+
+  .ui-select__placeholder {
+    color: #5a5a5a;
+  }
+
+  .ui-select__value {
     color: #fff;
+  }
+
+  .ui-select__placeholder,
+  .ui-select__value {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ui-select__chevron {
+    height: 16px;
+    width: 16px;
+    flex-shrink: 0;
+    color: #8c8c8c;
+    transition:
+      transform 0.3s var(--ease-smooth),
+      color 0.3s var(--ease-smooth);
+  }
+
+  .ui-select__trigger[aria-expanded='true'] .ui-select__chevron {
+    transform: rotate(180deg);
+    color: #f2f2f2;
+  }
+
+  .ui-select__native {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 1px;
+    width: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .ui-select__list {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    z-index: 30;
+    max-height: min(320px, 50vh);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--color-line-soft);
+    border-radius: 2px;
+    background-color: #111;
+    padding: 4px;
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.55);
+    scrollbar-width: thin;
+    scrollbar-color: #3a3a3a transparent;
+  }
+
+  .ui-select__option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 42px;
+    padding: 9px 12px;
+    font-size: 15px;
+    line-height: 1.35;
+    color: #b5b5b5;
+    cursor: pointer;
+    transition:
+      background-color 0.2s var(--ease-smooth),
+      color 0.2s var(--ease-smooth);
+  }
+
+  /* Marker slot: empty, amber square once chosen */
+  .ui-select__option::before {
+    content: '';
+    height: 5px;
+    width: 5px;
+    flex-shrink: 0;
+    background-color: transparent;
+  }
+
+  .ui-select__option[data-active] {
+    background-color: #1a1a1a;
+    color: #fff;
+  }
+
+  .ui-select__option[aria-selected='true'] {
+    color: #fff;
+  }
+
+  .ui-select__option[aria-selected='true']::before {
+    background-color: var(--color-status-amber);
+  }
+
+  /* In the contact form: white rule while the list is open, as on focus */
+  .contact-x1-form__group:has(.ui-select__trigger[aria-expanded='true']) .contact-x1-form__field {
+    border-bottom-color: #f2f2f2;
+  }
+
+  .contact-x1-form__group:has(.ui-select__native:user-invalid) .ui-select__trigger {
+    border-bottom-color: var(--color-status-amber);
   }
 
   .contact-x1-form__submit {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
+    gap: 10px;
+    border: 1px solid #f2f2f2;
     border-radius: 2px;
-    background-color: var(--color-accent);
+    background-color: #f2f2f2;
     padding: 0 26px;
     font-size: 15px;
     font-weight: 500;
     color: #0a0a0a;
-    transition: background-color 0.3s var(--ease-smooth);
+    transition:
+      background-color 0.3s var(--ease-smooth),
+      color 0.3s var(--ease-smooth);
   }
 
   .contact-x1-form__submit:hover:not(:disabled) {
-    background-color: var(--color-accent-hover);
+    background-color: transparent;
+    color: #fff;
   }
 
   .contact-x1-form__submit:focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 2px;
+    outline: 1px solid #f2f2f2;
+    outline-offset: 3px;
   }
 
   .contact-x1-form__submit:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
+    cursor: progress;
+    opacity: 0.85;
   }
+
+  /* While sending: a small amber square that breathes */
+  .contact-x1-form__pending {
+    height: 6px;
+    width: 6px;
+    background-color: var(--color-status-amber);
+    animation: contact-pending 1.2s ease-in-out infinite;
+  }
+
+  @keyframes contact-pending {
+    50% {
+      opacity: 0.25;
+    }
+  }
+
+  .contact-x1-form__status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: #f2f2f2;
+  }
+
+  .contact-x1-form__status::before {
+    content: '';
+    height: 6px;
+    width: 6px;
+    flex-shrink: 0;
+    background-color: var(--color-status-amber);
+  }
+
+  .contact-x1-form__status--error {
+    color: #fff;
+  }
+
 
   /* ---------- AI assistant (bottom-right) ---------- */
   .agent-launcher {
@@ -804,6 +1043,7 @@
     .tech-stack-marquee,
     .agent-typing__dot,
     .agent-caret,
+    .contact-x1-form__pending,
     .availability-dot--open::after,
     .availability-dot--limited::after {
       animation: none;

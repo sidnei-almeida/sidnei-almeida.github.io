@@ -39,7 +39,7 @@ function NavLinkLabel({ label, isActive }: { label: string; isActive: boolean })
       {isActive && (
         <motion.span
           layoutId="nav-active-indicator"
-          className="absolute -bottom-[25px] left-0 right-0 h-px bg-white"
+          className="absolute -bottom-2 left-0 right-0 h-px bg-white"
           transition={navIndicatorTransition}
           aria-hidden
         />

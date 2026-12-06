@@ -40,12 +40,12 @@ export function ContactPage() {
         </Link>
 
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-10">
-          <SectionReveal variants={sectionStaggerContainer} className="min-w-0 lg:col-span-5">
+          <SectionReveal variants={sectionStaggerContainer} className="min-w-0 border-t border-line pt-8 lg:col-span-5">
             <SectionLabel animated>{t.contact.label}</SectionLabel>
-            <motion.h1 variants={fadeUpItem} className="type-display mt-8 text-[13vw] text-white sm:text-[9vw] lg:text-[5.4vw] 2xl:text-[110px]">
+            <motion.h1 variants={fadeUpItem} className="type-display mt-10 text-[clamp(52px,13vw,88px)] text-white sm:text-[clamp(64px,9vw,96px)] lg:text-[clamp(72px,5.4vw,110px)]">
               {t.contactPage.title}
             </motion.h1>
-            <motion.p variants={fadeUpItem} className="mt-8 text-[18px] leading-[1.7] text-ink-body">
+            <motion.p variants={fadeUpItem} className="mt-8 max-w-[520px] text-[17px] leading-[1.7] text-ink-body">
               {t.contactPage.subtitle}
             </motion.p>
 
@@ -64,7 +64,7 @@ export function ContactPage() {
             <motion.ul variants={fadeUpItem} className="mt-12 border-b border-line">
               {details.map(({ icon: Icon, content }, index) => (
                 <li key={index} className="flex items-center gap-4 border-t border-line py-4 text-[16px] text-ink-primary">
-                  <span className="flex shrink-0 items-center justify-center text-accent">
+                  <span className="flex shrink-0 items-center justify-center text-ink-label">
                     <Icon className="h-4 w-4" strokeWidth={1.75} aria-hidden />
                   </span>
                   {content}
@@ -87,20 +87,20 @@ export function ContactPage() {
                 .filter((item) => item.key !== 'response')
                 .map((item) => (
                   <div key={item.key}>
-                    <dt className="text-[12px] font-semibold uppercase tracking-[0.08em] text-ink-label">
+                    <dt className="type-mono text-ink-label">
                       {t.contactPage[item.labelKey]}
                     </dt>
-                    <dd className="mt-1.5 text-[14.5px] leading-relaxed text-ink-primary">{t.contactPage[item.valueKey]}</dd>
+                    <dd className="mt-2 text-[14.5px] leading-relaxed text-ink-primary">{t.contactPage[item.valueKey]}</dd>
                   </div>
                 ))}
             </motion.dl>
           </SectionReveal>
 
           <SectionReveal className="min-w-0 lg:col-span-6 lg:col-start-7">
-            <motion.div variants={fadeUpItem} className="rounded-[2px] border border-line bg-panel p-6 sm:p-8 lg:p-10">
-              <h2 className="text-[28px] font-medium tracking-[-0.02em] text-ink-primary">{t.contactPage.sendMessageLabel}</h2>
-              <p className="mt-2 text-[15px] leading-relaxed text-ink-body">{t.contactPage.formIntro}</p>
-              <div className="mt-8">
+            <motion.div variants={fadeUpItem} className="border-t border-line pt-8">
+              <h2 className="text-[32px] font-light leading-[1.1] tracking-[-0.03em] text-ink-primary 2xl:text-[40px]">{t.contactPage.sendMessageLabel}</h2>
+              <p className="mt-3 max-w-[520px] text-[15px] leading-relaxed text-ink-body">{t.contactPage.formIntro}</p>
+              <div className="mt-12">
                 <ContactForm />
               </div>
             </motion.div>

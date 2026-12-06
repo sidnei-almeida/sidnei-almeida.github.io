@@ -12,7 +12,7 @@ export type Service = {
 
 /**
  * Order matches `services.items` in locales/*.json, which holds the copy.
- * The contact form offers the same list as project types.
+ * The contact form has its own, finer list (`contactForm.serviceOptions`).
  */
 export const services: Service[] = [
   { id: 'ai', icon: Bot, proof: { projectId: 'docmind', label: 'DocMind' } },

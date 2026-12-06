@@ -297,10 +297,10 @@
     "name": "Nombre",
     "email": "E-mail",
     "phone": "WhatsApp / teléfono (opcional)",
-    "phonePlaceholder": "+34 600 000 000",
+    "phonePlaceholder": "+55 54 99999-9999",
     "service": "¿Qué necesitas?",
     "servicePlaceholder": "Elige una opción",
-    "serviceOther": "Otra cosa / aún no lo sé",
+    "serviceOther": "Aún no lo sé",
     "message": "Cuéntame sobre el proyecto",
     "namePlaceholder": "Tu nombre",
     "emailPlaceholder": "tu@empresa.com",
@@ -308,7 +308,16 @@
     "sending": "Enviando…",
     "submit": "Enviar solicitud",
     "success": "Solicitud enviada. Te respondo pronto.",
-    "error": "Error al enviar. Inténtalo de nuevo."
+    "error": "Error al enviar. Inténtalo de nuevo.",
+    "serviceOptions": [
+      "IA y automatización",
+      "Agentes de IA y sistemas RAG",
+      "Plataformas de negocio y sistemas de gestión",
+      "Aplicaciones web",
+      "Dashboards de datos y analytics",
+      "Visión por computadora",
+      "Software a medida"
+    ]
   },
   "whatsapp": {
     "fabLabel": "Hablar por WhatsApp",

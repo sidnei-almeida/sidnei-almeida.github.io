@@ -297,10 +297,10 @@
     "name": "Name",
     "email": "Email",
     "phone": "WhatsApp / phone (optional)",
-    "phonePlaceholder": "+1 555 000 0000",
+    "phonePlaceholder": "+55 54 99999-9999",
     "service": "What do you need?",
     "servicePlaceholder": "Choose an option",
-    "serviceOther": "Something else / not sure yet",
+    "serviceOther": "Not sure yet",
     "message": "Tell me about the project",
     "namePlaceholder": "Your name",
     "emailPlaceholder": "you@company.com",
@@ -308,7 +308,16 @@
     "sending": "Sending…",
     "submit": "Send request",
     "success": "Request sent. I'll get back to you soon.",
-    "error": "Error sending. Please try again."
+    "error": "Error sending. Please try again.",
+    "serviceOptions": [
+      "AI & Automation",
+      "AI Agents & RAG Systems",
+      "Business Platforms & Management Systems",
+      "Web Applications",
+      "Data & Analytics Dashboards",
+      "Computer Vision",
+      "Custom Software"
+    ]
   },
   "whatsapp": {
     "fabLabel": "Chat on WhatsApp",
