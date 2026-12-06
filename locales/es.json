@@ -1,93 +1,251 @@
 {
   "nav": {
     "home": "Inicio",
-    "about": "Acerca de",
-    "projects": "Proyectos",
-    "skills": "Habilidades",
-    "resume": "Currículum",
+    "services": "Servicios",
+    "projects": "Casos",
+    "process": "Cómo funciona",
+    "about": "Sobre mí",
     "contact": "Contacto",
-    "letsConnect": "Conectemos"
+    "letsConnect": "Pedir presupuesto"
   },
   "hero": {
-    "label": "Ingeniero de IA y Desarrollador Full-Stack",
-    "headline1": "Construyendo sistemas inteligentes en la",
-    "headline2": "intersección de",
-    "highlight1": "IA, datos",
-    "headline3": "y ingeniería",
-    "highlight2": "full-stack",
-    "headline4": ".",
-    "body": "Diseño y desarrollo aplicaciones escalables y soluciones de IA que convierten datos complejos en impacto real.",
-    "ctaPrimary": "Ver Mi Trabajo",
-    "ctaSecondary": "Descargar Currículum",
+    "label": "Desarrollador freelance · IA y sistemas a medida",
+    "headline1": "Sistemas a medida, automatizaciones e",
+    "highlight1": "IA",
+    "headline2": "que hacen que tu empresa",
+    "highlight2": "rinda más",
+    "headline3": ".",
+    "body": "Desarrollo plataformas de gestión, asistentes de IA, automatizaciones y paneles de datos para empresas en Brasil y en el exterior. Hablas directamente con quien lo construye, del primer presupuesto a la entrega.",
+    "ctaPrimary": "Pedir presupuesto",
+    "ctaSecondary": "Ver servicios",
     "metaBasedIn": "Ubicación",
-    "metaBasedInValue": "Caxias do Sul, RS",
-    "metaAvailableFor": "Disponible para",
-    "metaAvailableValue": "Nuevos proyectos",
-    "metaOpenTo": "Modalidad",
-    "metaOpenToValue": "Remoto",
-    "portraitAlt": "Retrato profesional de Sidnei Almeida"
+    "metaBasedInValue": "Caxias do Sul, Brasil",
+    "metaServes": "Atiendo",
+    "metaServesValue": "Brasil y el exterior",
+    "portraitAlt": "Retrato profesional de Sidnei Almeida",
+    "points": [
+      "Contacto directo con quien desarrolla",
+      "El código y la documentación son tuyos",
+      "Atención en Brasil y en el exterior"
+    ],
+    "mock": {
+      "window": "Atención · WhatsApp",
+      "customer": "Cliente",
+      "customerMsg": "¡Hola! ¿Ya enviaron el pedido 4821?",
+      "bot": "Asistente de IA",
+      "botMsg": "¡Sí! Salió hoy a las 14 h. El código de seguimiento es BR90311. ¿Te ayudo con algo más?",
+      "botMeta": "Respondido automáticamente en 2 s",
+      "flowTitle": "Automatización de pedidos",
+      "flowSteps": [
+        "Pedido recibido",
+        "Registrado en el ERP",
+        "Factura emitida"
+      ],
+      "caption": "Ilustración de un asistente de IA en WhatsApp integrado al sistema de la empresa"
+    },
+    "display": [
+      "Sistemas.",
+      "Automatización.",
+      "IA aplicada."
+    ],
+    "globeCaption": "Caxias do Sul, Brasil · trabajando con empresas en Brasil y el exterior",
+    "ctaWork": "Ver proyectos"
+  },
+  "availability": {
+    "overline": "Agenda",
+    "status": {
+      "open": "Abierta a proyectos",
+      "limited": "Cupos limitados",
+      "booked": "Agenda completa"
+    },
+    "nextStart": "Próximo inicio: {month}",
+    "check": "Consultar agenda",
+    "note": "Tomo pocos proyectos a la vez para dar atención total a cada uno."
+  },
+  "services": {
+    "label": "Servicios",
+    "title": "Lo que puedo construir para tu empresa",
+    "subtitle": "Del asistente de IA al sistema de gestión completo. Cada servicio tiene un proyecto real detrás, que puedes abrir y probar.",
+    "example": "Ejemplo real",
+    "cta": "¿No encuentras exactamente lo que necesitas? Cuéntame el problema y te digo cómo lo resolvería.",
+    "items": [
+      {
+        "title": "Asistentes de IA y bots de WhatsApp",
+        "body": "Bots de WhatsApp y asistentes con IA que atienden a tus clientes a cualquier hora, leen contratos, PDFs y hojas de cálculo y responden con la información de tu empresa.",
+        "examples": [
+          "Bot de WhatsApp con IA sobre la API oficial de Meta",
+          "Atención automática que pasa a un humano cuando hace falta",
+          "Búsqueda, resumen y extracción de datos de documentos"
+        ]
+      },
+      {
+        "title": "Sistemas y plataformas web a medida",
+        "body": "Un sistema hecho para la forma en que trabaja tu empresa, en lugar de adaptar el negocio a un software genérico. Funciona en el navegador, con login, permisos y datos propios, y está listo para el móvil.",
+        "examples": [
+          "Control de clientes, pedidos, inventario y agenda",
+          "Portales de clientes, herramientas internas y paneles administrativos",
+          "Flujos de aprobación, firmas e informes",
+          "Hosting, dominio y publicación configurados"
+        ]
+      },
+      {
+        "title": "Automatización, integraciones y datos",
+        "body": "Le quito a tu equipo el trabajo repetitivo, conecto un sistema con otro y convierto los datos dispersos de la empresa en paneles claros y previsiones que ayudan a decidir.",
+        "examples": [
+          "Integración entre sistemas, hojas de cálculo y APIs",
+          "Informes y avisos automáticos por e-mail y WhatsApp",
+          "Paneles de ventas, operación y finanzas",
+          "Previsión de demanda, fallas e indicadores"
+        ]
+      },
+      {
+        "title": "Visión por computadora e IA a medida",
+        "body": "Cámaras e imágenes que se convierten en información: inspección de calidad, detección de objetos y monitoreo en tiempo real.",
+        "examples": [
+          "Inspección visual y detección de defectos",
+          "Lectura de matrículas y conteo de objetos",
+          "Modelos de IA entrenados para tu caso"
+        ]
+      }
+    ],
+    "deliverablesLabel": "Lo que recibes"
   },
   "about": {
-    "label": "Acerca de Mí",
-    "modelTag": "X1 CARBON · GEN 01",
-    "roleTitle": "Ingeniero de IA y Desarrollador Full-Stack",
-    "roleSubtitle": "// Orientado a datos · Escalable · Impacto",
-    "statusAria": "Disponibilidad y áreas de enfoque",
-    "statusAvailable": "Disponible para proyectos",
-    "statusFullStack": "Full-Stack",
-    "statusAiMl": "IA / ML",
-    "bodyBeforeStrong1": "Experiencia entregando ",
-    "bodyStrong1": "productos orientados a datos",
-    "bodyBetween": " y sistemas inteligentes. Combino fundamentos sólidos de ingeniería con un enfoque práctico de IA, construyendo soluciones ",
-    "bodyStrong2": "escalables, confiables e impactantes.",
-    "readMore": "Leer Más"
+    "label": "Sobre mí",
+    "roleTitle": "Desarrollador de IA y full-stack",
+    "bodyBeforeStrong1": "Antes de escribir código, ",
+    "bodyStrong1": "entiendo cómo funciona tu empresa",
+    "bodyBetween": ". Después construyo el sistema que necesita y lo acompaño hasta que esté ",
+    "bodyStrong2": "publicado, funcionando y fácil de usar.",
+    "readMore": "Hablemos",
+    "title": "Ingeniería con un enfoque personal.",
+    "educationLabel": "Formación académica",
+    "certLabel": "Certificaciones internacionales",
+    "photoCaption": "Desarrollador de IA y full-stack · Caxias do Sul, Brasil",
+    "intro1": "Soy Sidnei Almeida, desarrollador de IA y full-stack. Antes de escribir código, entiendo cómo funciona tu empresa. Después diseño, construyo y publico el sistema que necesita.",
+    "intro2": "Desde el primer contacto hasta la entrega, hablas directamente conmigo, sin intermediarios. Acompaño el proyecto hasta que esté en línea, funcionando y fácil de usar.",
+    "location": "Caxias do Sul, Brasil",
+    "certSummaryLabel": "Certificaciones",
+    "talk": "Hablemos de tu proyecto"
   },
-  "experience": {
-    "label": "Experiencia e Impacto",
-    "featuredProducts": "Productos de IA Destacados",
-    "projectsDelivered": "Proyectos Entregados",
-    "technologies": "Tecnologías",
-    "liveDemosCoverage": "Proyectos con demo en vivo"
-  },
-  "whatIDo": {
-    "label": "Qué Hago",
+  "whyMe": {
+    "label": "Por qué trabajar conmigo",
     "items": [
-      "Estrategia de IA y diseño de soluciones",
-      "Aprendizaje automático y ciencia de datos",
-      "Desarrollo web full stack",
-      "Arquitectura en la nube y DevOps",
-      "Ingeniería y análisis de datos"
+      "Hablas directamente con quien desarrolla, sin intermediarios",
+      "IA de verdad, ya usada en un producto en producción",
+      "Proyectos con demo en vivo para que pruebes antes",
+      "El código y la documentación son tuyos desde el primer día"
+    ],
+    "stats": {
+      "projects": "Proyectos entregados",
+      "aiProducts": "Productos con IA",
+      "liveDemos": "Con demo en vivo",
+      "languages": "Idiomas de atención"
+    }
+  },
+  "process": {
+    "label": "Cómo funciona",
+    "title": "Del primer contacto al sistema en línea",
+    "subtitle": "Un proceso simple, sin sorpresas en el camino.",
+    "steps": [
+      {
+        "title": "Primera conversación",
+        "body": "Me cuentas el problema por WhatsApp o por el formulario. Sin compromiso y sin lenguaje técnico."
+      },
+      {
+        "title": "Propuesta",
+        "body": "Envío por escrito el alcance, el plazo y el precio. Decides con todo sobre la mesa."
+      },
+      {
+        "title": "Desarrollo",
+        "body": "El código queda en el repositorio de tu empresa desde el primer día. Sigues el progreso en una versión en línea y das tu opinión durante el camino, no solo al final."
+      },
+      {
+        "title": "Entrega y soporte",
+        "body": "Publico el sistema, entrego la documentación y te muestro cómo usarlo. Después, un período de soporte acordado en la propuesta cubre ajustes y dudas."
+      }
+    ]
+  },
+  "credentials": {
+    "label": "Formación",
+    "title": "La formación detrás de tu proyecto",
+    "subtitle": "Certificaciones de universidades y empresas de referencia mundial, un MBA en Data Science e IA en la USP/ESALQ y la carrera de Ciencias de la Computación en FIAP.",
+    "education": {
+      "usp": {
+        "degree": "MBA en Data Science, Inteligencia Artificial y Analytics",
+        "status": "En curso · 2025–2027"
+      },
+      "fiap": {
+        "degree": "Grado en Ciencias de la Computación",
+        "status": "En curso · 2026–2030"
+      },
+      "ifrs": {
+        "degree": "Técnico Superior en Administración y Gestión de Empresas",
+        "status": "Finalizado · 2025"
+      }
+    },
+    "statLabel": "certificaciones",
+    "statDetail": "{universities} universidades · {companies} empresas de tecnología",
+    "wallLabel": "Conocimiento certificado por"
+  },
+  "faq": {
+    "items": [
+      {
+        "q": "¿Cuánto cuesta un proyecto?",
+        "a": "Depende del tamaño y de lo que el sistema necesita hacer. Después de una conversación breve, envío una propuesta por escrito con alcance, plazo y precio, sin compromiso."
+      },
+      {
+        "q": "¿Cuánto tiempo lleva?",
+        "a": "Las automatizaciones simples suelen llevar pocas semanas; las plataformas y los sistemas con IA llevan más. El plazo exacto viene en la propuesta."
+      },
+      {
+        "q": "¿Necesito saber de tecnología?",
+        "a": "No. Me explicas el problema de tu negocio y yo lo convierto en una solución. Todo se explica sin tecnicismos."
+      },
+      {
+        "q": "¿Trabajas con empresas fuera de Brasil?",
+        "a": "Sí. Trabajo en remoto y atiendo en español, portugués e inglés."
+      },
+      {
+        "q": "¿El sistema queda a mi nombre?",
+        "a": "Sí. El código queda en el repositorio de tu empresa desde el primer día, y al final también recibes los accesos y la documentación."
+      },
+      {
+        "q": "¿Y después de la entrega?",
+        "a": "Todo proyecto incluye un período de soporte acordado en la propuesta. Después, podemos acordar mantenimiento y nuevas funciones a medida que la empresa crece."
+      },
+      {
+        "q": "¿Y si dejas de estar disponible?",
+        "a": "El sistema no depende de mí para seguir: el código está en el repositorio de tu empresa, con documentación, para que cualquier desarrollador pueda continuarlo."
+      }
     ]
   },
   "projects": {
-    "label": "Trabajo Seleccionado",
-    "title": "Proyectos Destacados",
-    "subtitle": "Selección de proyectos de IA en producción, con RAG, visión por computador, sistemas de recomendación y análisis de datos.",
-    "viewMore": "Ver Más",
-    "pageLabel": "Todo el Trabajo",
-    "pageTitle": "Proyectos",
-    "pageSubtitle": "Los {count} proyectos, desde sistemas de IA en producción hasta aplicaciones full-stack.",
+    "label": "Proyectos",
+    "title": "Trabajos seleccionados",
+    "subtitle": "Una selección de sistemas, productos y soluciones de IA. Todos publicados, con demo en vivo para probar.",
+    "viewMore": "Ver todos los proyectos",
+    "pageLabel": "Portafolio",
+    "pageTitle": "Todos los proyectos",
+    "pageSubtitle": "El archivo completo: {count} proyectos publicados, desde sistemas de IA en producción hasta aplicaciones de visión por computador y finanzas.",
     "projectsCount": "Proyectos",
     "filterAll": "Todos",
     "filters": {
       "all": "Todos",
-      "ml": "Machine Learning",
-      "recommender": "Recomendación",
-      "cv": "Visión por Computador",
-      "rag": "RAG / LLM",
-      "frontend": "Front-End",
-      "anomaly": "Detección de Anomalías",
-      "financial": "Analytics Financiero",
-      "dashboards": "Dashboards"
+      "rag": "IA generativa",
+      "cv": "Visión por computador",
+      "industrial": "Industria",
+      "financial": "Finanzas",
+      "ml": "Machine Learning"
     },
     "noResults": "No se encontraron proyectos para este filtro.",
-    "liveDemo": "Demo en Vivo",
+    "liveDemo": "Demo en vivo",
     "source": "Código",
     "liveDemoAria": "Demo en vivo de {title}",
     "sourceAria": "Código de {title}",
     "openProjectAria": "Abrir {title}",
     "screenshotAlt": "Captura de {title}",
-    "details": "Detalles",
+    "details": "Ver proyecto",
     "detailsAria": "Ver detalles de {title}",
     "close": "Cerrar",
     "closeAria": "Cerrar detalles del proyecto",
@@ -100,65 +258,10 @@
     "nextProject": "Siguiente proyecto",
     "counter": "{index} / {total}",
     "openDemo": "Abrir demo en vivo",
-    "viewSource": "Ver código en GitHub"
-  },
-  "resume": {
-    "label": "Currículum",
-    "downloadBtn": "Descargar PDF",
-    "sections": {
-      "summary": "Resumen Profesional",
-      "experience": "Experiencia Profesional",
-      "projects": "Proyectos Técnicos Clave",
-      "education": "Educación",
-      "skills": "Habilidades y herramientas",
-      "certifications": "Certificaciones",
-      "languages": "Idiomas"
-    },
-    "present": "Actual",
-    "stack": "Stack",
-    "pageTitle": "Sidnei Almeida | Currículum",
-    "clientPrefix": "Cliente",
-    "rolePrefix": "Rol",
-    "projectPrefix": "Proyecto",
-    "credentialId": "ID de credencial",
-    "languageNames": {
-      "pt": "Portugués",
-      "en": "Inglés",
-      "es": "Español"
-    },
-    "languageLevels": {
-      "native": "Nativo",
-      "c2": "Competente (C2)",
-      "c1": "Avanzado (C1)",
-      "b2": "Intermedio alto (B2)",
-      "b1": "Intermedio (B1)",
-      "a2": "Básico (A2)"
-    }
-  },
-  "resumePrint": {
-    "savePdf": "Descargar PDF",
-    "generatingPdf": "Generando PDF…",
-    "generatedFrom": "Generado desde sidnei-almeida.github.io/resume",
-    "sections": {
-      "summary": "Resumen Profesional",
-      "experience": "Experiencia",
-      "projects": "Proyectos Técnicos Clave",
-      "education": "Educación",
-      "skills": "Habilidades",
-      "certifications": "Certificaciones",
-      "languages": "Idiomas"
-    }
-  },
-  "skills": {
-    "label": "Habilidades",
-    "title": "Habilidades técnicas",
-    "groups": {
-      "dataScienceAI": "Ciencia de datos e IA",
-      "dataEngineering": "Ingeniería de datos",
-      "fullStack": "Desarrollo full stack",
-      "visualization": "Analytics y negocio",
-      "cloudMlops": "Cloud, MLOps y DevOps"
-    }
+    "viewSource": "Ver código en GitHub",
+    "filtersLabel": "Filtrar por área",
+    "featuredLabel": "Proyecto destacado",
+    "countUnit": "proyectos"
   },
   "techStack": {
     "label": "Tecnologías",
@@ -167,45 +270,62 @@
   },
   "contact": {
     "label": "Contacto",
-    "title": "Construyamos algo inteligente juntos.",
-    "subtitle": "Abierto a vacantes y proyectos de ingeniería de IA, trabajo freelance y colaboraciones. Si desarrollas soluciones con aprendizaje automático, visión por computador o LLM, me encantaría conversar.",
-    "btnPrimary": "Ponerse en Contacto",
+    "title": "¿Tienes un proyecto en mente? Hablemos.",
+    "subtitle": "Cuéntame lo que necesitas y te respondo con los próximos pasos. La primera conversación es sin compromiso.",
+    "btnPrimary": "Pedir presupuesto",
+    "btnWhatsapp": "Escribir por WhatsApp",
     "github": "GitHub",
     "linkedin": "LinkedIn",
-    "sendMessage": "Enviar Mensaje"
+    "band": "¿Listo para sacar tu proyecto adelante?"
   },
   "contactPage": {
-    "back": "Volver al portafolio",
-    "title": "Hablemos",
-    "subtitle": "Abierto a vacantes y proyectos de ingeniería de IA, trabajo freelance y colaboraciones. Si desarrollas soluciones con aprendizaje automático, visión por computador o LLM, me encantaría conversar y contribuir.",
-    "basedIn": "Ubicado en",
-    "sendMessageLabel": "Enviar Mensaje",
-    "formIntro": "Comparte un resumen de tu proyecto, oportunidad o pregunta. Normalmente respondo en 1–2 días hábiles.",
-    "availabilityLabel": "Disponibilidad",
-    "availabilityValue": "Ingeniería de IA, desarrollo full stack, ciencia de datos y proyectos freelance.",
+    "back": "Volver al inicio",
+    "title": "Pide tu presupuesto",
+    "subtitle": "Cuéntame un poco sobre tu negocio y lo que necesitas. Te respondo con los próximos pasos y, si tiene sentido, una propuesta por escrito.",
+    "sendMessageLabel": "Sobre el proyecto",
+    "formIntro": "Cuantos más detalles, más precisa la propuesta. Normalmente respondo en 1–2 días hábiles.",
+    "whatsappLabel": "¿Prefieres WhatsApp?",
+    "whatsappCta": "Escribir por WhatsApp",
+    "availabilityLabel": "Servicios",
+    "availabilityValue": "IA, automatizaciones, plataformas de gestión, aplicaciones web y dashboards.",
     "responseLabel": "Respuesta",
-    "responseValue": "Generalmente en 1–2 días hábiles.",
-    "workModeLabel": "Modalidad de trabajo",
-    "workModeValue": "Remoto / Híbrido"
+    "responseValue": "Normalmente en 1–2 días hábiles.",
+    "workModeLabel": "Modalidad",
+    "workModeValue": "Remoto · Brasil y el exterior"
   },
   "contactForm": {
     "name": "Nombre",
-    "email": "Correo",
-    "message": "Mensaje",
+    "email": "E-mail",
+    "phone": "WhatsApp / teléfono (opcional)",
+    "phonePlaceholder": "+34 600 000 000",
+    "service": "¿Qué necesitas?",
+    "servicePlaceholder": "Elige una opción",
+    "serviceOther": "Otra cosa / aún no lo sé",
+    "message": "Cuéntame sobre el proyecto",
     "namePlaceholder": "Tu nombre",
-    "emailPlaceholder": "tu@correo.com",
-    "messagePlaceholder": "Cuéntame sobre tu proyecto, rol o idea de colaboración…",
+    "emailPlaceholder": "tu@empresa.com",
+    "messagePlaceholder": "Qué hace tu empresa, qué problema quieres resolver y si hay un plazo…",
     "sending": "Enviando…",
-    "submit": "Enviar Mensaje",
-    "success": "Mensaje enviado correctamente.",
+    "submit": "Enviar solicitud",
+    "success": "Solicitud enviada. Te respondo pronto.",
     "error": "Error al enviar. Inténtalo de nuevo."
   },
+  "whatsapp": {
+    "fabLabel": "Hablar por WhatsApp",
+    "message": "¡Hola, Sidnei! Vi tu sitio y quiero hablar sobre un proyecto.",
+    "scheduleMessage": "¡Hola, Sidnei! Quiero consultar tu agenda para un proyecto."
+  },
   "footer": {
+    "tagline": "IA, automatizaciones y sistemas a medida para empresas.",
     "rights": "Todos los derechos reservados.",
     "ariaLabel": "Pie de página",
     "githubAria": "GitHub",
     "linkedinAria": "LinkedIn",
-    "emailAria": "Correo"
+    "emailAria": "E-mail",
+    "navLabel": "Navegación",
+    "contactLabel": "Contacto",
+    "socialLabel": "Redes",
+    "backToTop": "Volver arriba"
   },
   "aria": {
     "mainNav": "Principal",
@@ -214,103 +334,29 @@
     "closeMenu": "Cerrar menú"
   },
   "meta": {
-    "title": "Sidnei Almeida | Ingeniero de IA y Desarrollador Full-Stack",
-    "description": "Ingeniero de IA y desarrollador full-stack en Brasil. Construyo sistemas de machine learning en producción para visión por computador, aplicaciones con RAG y LLM, deep learning y pipelines de datos, usando Python, PyTorch, TensorFlow, LangChain, FastAPI y Docker. Cada proyecto incluye una demo en vivo.",
-    "keywords": "Ingeniero de IA, Ingeniero de Machine Learning, Desarrollador Full-Stack, Científico de Datos, Visión por Computador, Deep Learning, LLM, RAG, Generación Aumentada por Recuperación, LangChain, IA Generativa, Agentes de IA, Prompt Engineering, PyTorch, TensorFlow, YOLOv8, OpenCV, Python, FastAPI, Docker, Ingeniería de Datos, ETL, MLOps, Ciencia de Datos, Hugging Face, Bases de Datos Vectoriales, Sidnei Almeida, Brasil, Remoto"
+    "title": "Sidnei Almeida | Sistemas a medida, automatizaciones e IA para empresas",
+    "description": "Desarrollador freelance de IA y full-stack. Creo plataformas de gestión, asistentes de IA para documentos y atención, automatizaciones, aplicaciones web y dashboards para empresas en Brasil y el exterior. Pide un presupuesto.",
+    "keywords": "desarrollador freelance, software a medida, sistema de gestión, automatización de procesos, integración de sistemas, chatbot con IA, inteligencia artificial para empresas, asistente de IA, desarrollo de aplicaciones web, chatbot para WhatsApp, dashboards, análisis de datos, visión por computadora, desarrollador full-stack, Sidnei Almeida, Brasil, remoto"
   },
-  "resumeData": {
-    "title": "Ingeniero de IA y Desarrollador Full-Stack",
-    "subtitle": "Soluciones orientadas a IA y estrategia de datos",
-    "location": "Caxias do Sul, RS",
-    "summary": "Ingeniero de IA y desarrollador full-stack, enfocado en llevar sistemas de machine learning a producción. Actualmente soy el único desarrollador de DOQYN, un SaaS multi-tenant de inteligencia documental, a cargo de todo: desde el pipeline de LLM y OCR hasta el frontend en React y la infraestructura contenerizada donde corre. Experiencia en visión por computador (YOLOv8, U-Net, CNNs), deep learning (LSTM, GANs, Transformers) y aplicaciones con LLM: pipelines RAG, agentes de IA y prompt engineering con LangChain, Groq y Hugging Face. Trabajo en todo el ciclo de vida de los datos: web scraping, ETL, modelado SQL y NoSQL, entrenamiento de modelos y despliegue con FastAPI, Docker y CI/CD en AWS, Google Cloud y Cloudflare. Certificado IBM en AI Engineering y Generative AI Engineering, cursando un MBA en Data Science e IA en USP/ESALQ y un Grado en Ciencias de la Computación en FIAP.",
-    "experience": [
-      {
-        "title": "Ingeniero de IA y Desarrollador Full-Stack",
-        "company": "DOQYN",
-        "period": "2026 - Actualidad",
-        "engagements": [
-          {
-            "client": "DOQYN, SaaS de inteligencia documental",
-            "role": "Desarrollador único (IA, backend, frontend e infraestructura)",
-            "project": "Diseñé y construí desde cero una plataforma multi-tenant de inteligencia documental: clasificación y extracción de metadatos asistidas por IA, OCR, firma electrónica, versionado, compartición, registro de auditoría y reglas de gobernanza.",
-            "achievements": [
-              "Único desarrollador de dos servicios en TypeScript, la plataforma documental y un microservicio dedicado de identidad, a cargo de arquitectura, pipeline de IA, API, frontend e infraestructura de producción",
-              "Construí la capa de IA: inferencia con LLM vía Groq para clasificación de documentos y extracción de metadatos, con OCR de Google Cloud Vision, ejecutada en workers asíncronos Redis/BullMQ",
-              "Diseñé la arquitectura de datos multi-tenant en MongoDB con aislamiento por tenant, junto a un servicio de identidad en Fastify/PostgreSQL con hashing Argon2, sesiones por cookie HttpOnly, OAuth (Google, Microsoft), control de acceso por roles y PII cifrada",
-              "Construí el frontend en React 19 y TypeScript con TanStack Query, Zustand, React Hook Form y Zod, con almacenamiento en Cloudflare R2 (compatible con S3) y subidas mediante URL prefirmada",
-              "Opero la infraestructura de producción: stack contenerizada en Docker Compose sobre VPS propio detrás de nginx, con pool de conexiones y observabilidad en Prometheus/Grafana"
-            ]
-          }
-        ]
-      },
-      {
-        "title": "Ingeniero de Soluciones de Datos y Desarrollador Full-Stack",
-        "company": "Trabajo autónomo",
-        "period": "2021 - Actual",
-        "engagements": [
-          {
-            "client": "Outlier AI, plataforma de entrenamiento y evaluación de modelos de IA",
-            "role": "Entrenador de IA / Evaluador de LLM",
-            "project": "Apoyo al entrenamiento de modelos de IA mediante la evaluación, anotación y mejora de respuestas en razonamiento, factualidad y seguimiento de instrucciones.",
-            "achievements": [
-              "Evalué respuestas de IA en precisión, claridad, seguridad y seguimiento de instrucciones",
-              "Comparé salidas de modelos e identifiqué alucinaciones, errores de razonamiento e inconsistencias",
-              "Proporcioné anotaciones estructuradas y feedback RLHF para mejorar la calidad de los datos de entrenamiento de LLM",
-              "Reescribí y refiné respuestas según las directrices del proyecto"
-            ]
-          },
-          {
-            "client": "Slimo, startup de tecnología en salud",
-            "role": "Ingeniero de Datos / Científico de Datos",
-            "project": "Arquitectura de la infraestructura de datos completa para una aplicación de seguimiento nutricional (mobile y web).",
-            "achievements": [
-              "Contribuí al desarrollo de un modelo de visión por computador para segmentación de alimentos y estimación calórica",
-              "Diseñé e implementé la estructura de base de datos relacional (SQL) desde cero, con normalización 3NF para registros de usuario, tablas nutricionales y datos biométricos",
-              "Construí pipelines ETL para extracción, limpieza e ingestión de conjuntos de datos nutricionales",
-              "Establecí estándares de limpieza de datos para el motor de recomendación calórica"
-            ]
-          }
-        ]
-      }
-    ],
-    "education": [
-      {
-        "degree": "Grado en Ciencias de la Computación, Data Science, IA e Ingeniería de Plataformas",
-        "institution": "FIAP",
-        "period": "Jun 2026 - Jun 2030"
-      },
-      {
-        "degree": "MBA en Data Science, Inteligencia Artificial y Analytics",
-        "institution": "Universidad de São Paulo (USP / ESALQ)",
-        "period": "Abr 2025 - Dic 2027"
-      },
-      {
-        "degree": "Técnico Superior en Administración y Gestión de Empresas",
-        "institution": "Instituto Federal de Rio Grande do Sul (IFRS), Caxias do Sul",
-        "period": "Mar 2019 - Dic 2025"
-      }
-    ],
-    "projects": [
-      {
-        "title": "DocMind: Asistente Inteligente de Documentos",
-        "category": "RAG / NLP",
-        "description": "Sistema RAG (Retrieval-Augmented Generation) para consultar documentos PDF en lenguaje natural."
-      },
-      {
-        "title": "Detección de Anomalías Industriales: Visión por Computador e IoT",
-        "category": "Visión por Computador",
-        "description": "Sistema de detección de anomalías \"Black Piano\" para manufactura de semiconductores (SECOM) y modelo de detección de defectos para embotellado industrial (MVTec AD)."
-      },
-      {
-        "title": "FluxForecast: Modelado Predictivo Industrial",
-        "category": "Series Temporales / Deep Learning",
-        "description": "Sistema de pronóstico de series temporales para predecir el flujo de líquidos en tuberías, con visualización en dashboard en tiempo real."
-      },
-      {
-        "title": "Suites Avanzadas de Visión por Computador",
-        "category": "Visión por Computador",
-        "description": "Modelos de visión de alta precisión, incluyendo reconocimiento de placas (99,69% de precisión) y análisis de emociones en tiempo real."
-      }
+  "agent": {
+    "launcherLabel": "Abrir asistente de IA",
+    "launcherText": "Pregunta a la IA",
+    "title": "Asistente de IA",
+    "subtitle": "Servicios, proceso y agenda",
+    "greeting": "¡Hola! Soy el asistente de IA de Sidnei. Pregunta sobre sus servicios, cómo funciona un proyecto o su agenda.",
+    "placeholder": "Escribe tu pregunta…",
+    "send": "Enviar",
+    "thinking": "Pensando…",
+    "error": "No pude responder ahora. Inténtalo de nuevo o escribe a Sidnei por WhatsApp.",
+    "busy": "Demasiadas preguntas ahora. Inténtalo en unos minutos o usa WhatsApp.",
+    "disclaimer": "Respuestas generadas por IA, pueden contener errores.",
+    "handoffCta": "Escribir por WhatsApp",
+    "close": "Cerrar",
+    "suggestionsLabel": "Preguntas comunes",
+    "suggestions": [
+      "¿Haces bots de WhatsApp con IA?",
+      "¿Cómo funciona un proyecto?",
+      "¿Cuándo puedes empezar?"
     ]
   }
 }

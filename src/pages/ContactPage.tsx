@@ -1,11 +1,14 @@
-import { ArrowLeft, Globe, Mail, MapPin } from 'lucide-react';
-import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { ArrowLeft, Clock, Globe, Mail, MapPin, MessageCircle } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { ContactForm } from '../components/contact/ContactForm';
 import { SectionReveal } from '../components/motion/SectionReveal';
+import { SectionLabel } from '../components/ui/SectionLabel';
 import { profile } from '../data/profile';
-import { fadeUpItem, sectionStaggerContainer } from '../lib/motion';
 import { useTranslation } from '../i18n/useTranslation';
+import { AVAILABILITY_DOT_CLASS, getAvailability } from '../lib/availability';
+import { fadeUpItem, sectionStaggerContainer } from '../lib/motion';
+import { whatsappHref } from '../lib/whatsapp';
 
 const contactMetaItems = [
   { key: 'availability', labelKey: 'availabilityLabel', valueKey: 'availabilityValue' },
@@ -13,92 +16,93 @@ const contactMetaItems = [
   { key: 'workMode', labelKey: 'workModeLabel', valueKey: 'workModeValue' },
 ] as const;
 
-function ContactX1Label({ children }: { children: string }) {
-  return (
-    <div className="contact-x1-card__header">
-      <span className="contact-x1-card__dash" aria-hidden />
-      <span className="contact-x1-card__label">{children}</span>
-    </div>
-  );
-}
-
 export function ContactPage() {
-  const { t } = useTranslation();
+  const { t, currentLang } = useTranslation();
+  const whatsapp = whatsappHref(t.whatsapp.scheduleMessage);
+  const availability = getAvailability(t, currentLang);
+
+  const details = [
+    { icon: Mail, content: <a href={`mailto:${profile.email}`} className="transition-colors duration-300 hover:text-accent">{profile.email}</a> },
+    { icon: MapPin, content: t.hero.metaBasedInValue },
+    { icon: Globe, content: t.hero.metaServesValue },
+    { icon: Clock, content: t.contactPage.responseValue },
+  ];
 
   return (
-    <div className="contact-page section-border">
-      <div className="contact-page__inner">
-        <SectionReveal>
-          <motion.div variants={fadeUpItem}>
-            <Link
-              to="/"
-              className="mb-8 inline-flex cursor-pointer items-center gap-2 text-[11px] uppercase tracking-label text-ink-label opacity-70 transition-opacity duration-150 hover:text-accent hover:opacity-100 lg:mb-10"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
-              {t.contactPage.back}
-            </Link>
-          </motion.div>
-        </SectionReveal>
+    <div className="page-surface w-full">
+      <div className="page-container pb-24 pt-12 lg:pb-32 lg:pt-16">
+        <Link
+          to="/"
+          className="mb-12 inline-flex items-center gap-2 text-[14px] font-medium text-ink-secondary transition-colors duration-300 hover:text-white lg:mb-16"
+        >
+          <ArrowLeft className="h-4 w-4" strokeWidth={2} />
+          {t.contactPage.back}
+        </Link>
 
-        <div className="contact-page__grid">
-          <div className="contact-x1-card carbon-fiber-surface flex h-full min-h-0 flex-col p-8 lg:p-10">
-            <SectionReveal variants={sectionStaggerContainer} className="min-h-0 flex-1">
-              <motion.div variants={fadeUpItem}>
-                <ContactX1Label>{t.contact.label}</ContactX1Label>
-              </motion.div>
-              <motion.h1 variants={fadeUpItem} className="contact-x1-card__title mt-5">
-                {t.contactPage.title}
-              </motion.h1>
-              <motion.p variants={fadeUpItem} className="contact-x1-card__body mt-5">
-                {t.contactPage.subtitle}
-              </motion.p>
-
-              <motion.ul variants={fadeUpItem} className="contact-x1-card__list mt-10 pt-8">
-                <li className="contact-x1-card__item">
-                  <Mail className="contact-x1-card__item-icon" strokeWidth={1.5} />
-                  <a href={`mailto:${profile.email}`} className="contact-x1-card__item-text contact-x1-card__item-link">
-                    {profile.email}
-                  </a>
-                </li>
-                <li className="contact-x1-card__item">
-                  <MapPin className="contact-x1-card__item-icon" strokeWidth={1.5} />
-                  <span className="contact-x1-card__item-text">{t.hero.metaBasedInValue}</span>
-                </li>
-                <li className="contact-x1-card__item">
-                  <span className="contact-x1-card__status-dot contact-x1-card__status-dot--live" aria-hidden />
-                  <span className="contact-x1-card__item-text">{t.hero.metaAvailableValue}</span>
-                </li>
-                <li className="contact-x1-card__item">
-                  <Globe className="contact-x1-card__item-icon" strokeWidth={1.5} />
-                  <span className="contact-x1-card__item-text">{t.hero.metaOpenToValue}</span>
-                </li>
-              </motion.ul>
-            </SectionReveal>
-
-            <SectionReveal variants={sectionStaggerContainer} className="contact-x1-card__meta-block mt-10 pt-8">
-              {contactMetaItems.map((item) => (
-                <motion.div key={item.key} variants={fadeUpItem}>
-                  <p className="contact-x1-card__meta-label">{t.contactPage[item.labelKey]}</p>
-                  <p className="contact-x1-card__meta-value">{t.contactPage[item.valueKey]}</p>
-                </motion.div>
-              ))}
-            </SectionReveal>
-
-            <div className="x1-mark contact-x1-card__mark" aria-hidden>
-              {'\u00D7'}
-              <span>1</span>
-            </div>
-          </div>
-
-          <SectionReveal className="contact-x1-card carbon-fiber-surface flex h-full flex-col p-8 lg:p-10">
-            <motion.div variants={fadeUpItem}>
-              <ContactX1Label>{t.contactPage.sendMessageLabel}</ContactX1Label>
-            </motion.div>
-            <motion.p variants={fadeUpItem} className="contact-x1-card__intro mt-4">
-              {t.contactPage.formIntro}
+        <div className="grid gap-14 lg:grid-cols-12 lg:gap-10">
+          <SectionReveal variants={sectionStaggerContainer} className="min-w-0 lg:col-span-5">
+            <SectionLabel animated>{t.contact.label}</SectionLabel>
+            <motion.h1 variants={fadeUpItem} className="type-display mt-8 text-[13vw] text-white sm:text-[9vw] lg:text-[5.4vw] 2xl:text-[110px]">
+              {t.contactPage.title}
+            </motion.h1>
+            <motion.p variants={fadeUpItem} className="mt-8 text-[18px] leading-[1.7] text-ink-body">
+              {t.contactPage.subtitle}
             </motion.p>
-            <motion.div variants={fadeUpItem} className="mt-8 flex-1">
-              <ContactForm />
+
+            <motion.p
+              variants={fadeUpItem}
+              className="mt-8 inline-flex items-center gap-3 text-[13.5px] text-ink-secondary"
+            >
+              <span className={AVAILABILITY_DOT_CLASS[availability.status]} aria-hidden />
+              <span className="font-medium text-ink-primary">{availability.label}</span>
+              {availability.nextStart && <span>· {availability.nextStart}</span>}
+            </motion.p>
+            <motion.p variants={fadeUpItem} className="mt-3 text-[14.5px] text-ink-label">
+              {t.availability.note}
+            </motion.p>
+
+            <motion.ul variants={fadeUpItem} className="mt-12 border-b border-line">
+              {details.map(({ icon: Icon, content }, index) => (
+                <li key={index} className="flex items-center gap-4 border-t border-line py-4 text-[16px] text-ink-primary">
+                  <span className="flex shrink-0 items-center justify-center text-accent">
+                    <Icon className="h-4 w-4" strokeWidth={1.75} aria-hidden />
+                  </span>
+                  {content}
+                </li>
+              ))}
+            </motion.ul>
+
+            {whatsapp && (
+              <motion.div variants={fadeUpItem} className="mt-10">
+                <p className="text-[14px] text-ink-secondary">{t.contactPage.whatsappLabel}</p>
+                <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="whatsapp-link type-button mt-3">
+                  <MessageCircle className="h-4 w-4" strokeWidth={2} aria-hidden />
+                  {t.contactPage.whatsappCta}
+                </a>
+              </motion.div>
+            )}
+
+            <motion.dl variants={fadeUpItem} className="mt-8 grid gap-5 sm:grid-cols-2">
+              {contactMetaItems
+                .filter((item) => item.key !== 'response')
+                .map((item) => (
+                  <div key={item.key}>
+                    <dt className="text-[12px] font-semibold uppercase tracking-[0.08em] text-ink-label">
+                      {t.contactPage[item.labelKey]}
+                    </dt>
+                    <dd className="mt-1.5 text-[14.5px] leading-relaxed text-ink-primary">{t.contactPage[item.valueKey]}</dd>
+                  </div>
+                ))}
+            </motion.dl>
+          </SectionReveal>
+
+          <SectionReveal className="min-w-0 lg:col-span-6 lg:col-start-7">
+            <motion.div variants={fadeUpItem} className="rounded-[2px] border border-line bg-panel p-6 sm:p-8 lg:p-10">
+              <h2 className="text-[28px] font-medium tracking-[-0.02em] text-ink-primary">{t.contactPage.sendMessageLabel}</h2>
+              <p className="mt-2 text-[15px] leading-relaxed text-ink-body">{t.contactPage.formIntro}</p>
+              <div className="mt-8">
+                <ContactForm />
+              </div>
             </motion.div>
           </SectionReveal>
         </div>

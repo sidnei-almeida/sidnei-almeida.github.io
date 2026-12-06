@@ -1,52 +1,68 @@
 import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
 import { getFeaturedProjects } from '../../data/projects';
-import { fadeUpItem } from '../../lib/motion';
+import { cardStaggerContainer, fadeUpItem } from '../../lib/motion';
 import { useTranslation } from '../../i18n/useTranslation';
 import { SectionReveal } from '../motion/SectionReveal';
 import { FeaturedProjectCard } from '../project/FeaturedProjectCard';
+import { LineLink } from '../ui/LineLink';
 import { SectionLabel } from '../ui/SectionLabel';
-import { cardStaggerContainer } from '../../lib/motion';
 
-const PRIMARY_FEATURED_COUNT = 3;
-
+/**
+ * Selected work. Everything sits on the same 12-column grid starting at the
+ * page edge: header, the lead case (image 8 columns, details 4) and the
+ * remaining featured projects in an even grid. The set comes from the
+ * `featured` flag in data/projects.ts, in data order.
+ */
 export function FeaturedProjectsSection() {
   const { t } = useTranslation();
-  const projects = getFeaturedProjects().slice(0, PRIMARY_FEATURED_COUNT);
+  const [lead, ...rest] = getFeaturedProjects();
 
   return (
-    <section id="projects" className="section-border w-full bg-canvas">
+    <section id="projects" className="w-full">
       <div className="page-container section-pad w-full">
-        <SectionReveal className="mb-10 w-full lg:mb-12">
-          <div className="flex w-full flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-            <div className="w-full">
-              <SectionLabel animated>{t.projects.label}</SectionLabel>
-              <motion.h2 variants={fadeUpItem} className="section-heading mt-5">
-                {t.projects.title}
-              </motion.h2>
-              <motion.p variants={fadeUpItem} className="section-body mt-5">
-                {t.projects.subtitle}
-              </motion.p>
-            </div>
-            <motion.div variants={fadeUpItem}>
-              <Link
-                to="/projects"
-                className="inline-flex shrink-0 items-center whitespace-nowrap text-[11px] uppercase tracking-label text-ink-label opacity-70 transition-opacity duration-150 hover:text-accent hover:opacity-100"
-              >
-                <span className="mr-2.5 inline-block h-px w-4 bg-accent" />
+        <SectionReveal className="border-t border-line pt-8">
+          <div className="flex items-center justify-between gap-6">
+            <SectionLabel animated index="02">
+              {t.projects.label}
+            </SectionLabel>
+            <motion.div variants={fadeUpItem} className="hidden sm:block">
+              <LineLink href="/projects" muted>
                 {t.projects.viewMore}
-              </Link>
+              </LineLink>
             </motion.div>
+          </div>
+
+          <div className="mt-14 grid gap-8 lg:mt-20 lg:grid-cols-12 lg:items-end lg:gap-10">
+            <motion.h2 variants={fadeUpItem} className="section-heading lg:col-span-8">
+              {t.projects.title}
+            </motion.h2>
+            <motion.p variants={fadeUpItem} className="text-[17px] leading-[1.7] text-ink-body lg:col-span-4">
+              {t.projects.subtitle}
+            </motion.p>
           </div>
         </SectionReveal>
 
-        <SectionReveal variants={cardStaggerContainer} className="grid w-full grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
-          {projects.map((project, index) => (
-            // Between md and xl the grid has two columns; the lead project spans both so three cards never leave an orphan.
-            <div key={project.id} className={index === 0 ? 'md:col-span-2 xl:col-span-1' : undefined}>
-              <FeaturedProjectCard project={project} animated />
-            </div>
-          ))}
+        {lead && (
+          <SectionReveal variants={cardStaggerContainer} className="mt-16 lg:mt-24">
+            <FeaturedProjectCard project={lead} animated layout="feature" />
+          </SectionReveal>
+        )}
+
+        {rest.length > 0 && (
+          <SectionReveal
+            variants={cardStaggerContainer}
+            className="mt-20 grid grid-cols-1 gap-x-10 gap-y-20 md:grid-cols-2 lg:mt-28"
+          >
+            {rest.map((project) => (
+              <FeaturedProjectCard key={project.id} project={project} animated />
+            ))}
+          </SectionReveal>
+        )}
+
+        <SectionReveal className="mt-16 sm:hidden">
+          <motion.div variants={fadeUpItem}>
+            <LineLink href="/projects">{t.projects.viewMore}</LineLink>
+          </motion.div>
         </SectionReveal>
       </div>
     </section>

@@ -1,93 +1,251 @@
 {
   "nav": {
     "home": "Home",
+    "services": "Services",
+    "projects": "Work",
+    "process": "How it works",
     "about": "About",
-    "projects": "Projects",
-    "skills": "Skills",
-    "resume": "Résumé",
     "contact": "Contact",
-    "letsConnect": "Let's Connect"
+    "letsConnect": "Get a quote"
   },
   "hero": {
-    "label": "AI Engineer & Full-Stack Developer",
-    "headline1": "Building intelligent systems at the",
-    "headline2": "intersection of",
-    "highlight1": "AI, data,",
-    "headline3": "and",
-    "highlight2": "full-stack",
-    "headline4": "engineering.",
-    "body": "I design and build scalable applications and AI solutions that turn complex data into real-world impact.",
-    "ctaPrimary": "View My Work",
-    "ctaSecondary": "Download Resume",
-    "metaBasedIn": "Location",
-    "metaBasedInValue": "Caxias do Sul, RS",
-    "metaAvailableFor": "Available for",
-    "metaAvailableValue": "New projects",
-    "metaOpenTo": "Open to",
-    "metaOpenToValue": "Remote roles",
-    "portraitAlt": "Professional portrait of Sidnei Almeida"
+    "label": "Freelance developer · AI and custom software",
+    "headline1": "Custom software, automations and",
+    "highlight1": "AI",
+    "headline2": "that make your business",
+    "highlight2": "run better",
+    "headline3": ".",
+    "body": "I build management platforms, AI assistants, automations and data dashboards for companies in Brazil and abroad. You talk directly to the person building it, from the first quote to delivery.",
+    "ctaPrimary": "Get a quote",
+    "ctaSecondary": "See services",
+    "metaBasedIn": "Based in",
+    "metaBasedInValue": "Caxias do Sul, Brazil",
+    "metaServes": "Working with",
+    "metaServesValue": "Clients worldwide",
+    "portraitAlt": "Professional portrait of Sidnei Almeida",
+    "points": [
+      "Direct contact with the developer",
+      "The code and documentation are yours",
+      "Serving Brazil and international clients"
+    ],
+    "mock": {
+      "window": "Customer support · WhatsApp",
+      "customer": "Customer",
+      "customerMsg": "Hi! Has order 4821 shipped yet?",
+      "bot": "AI assistant",
+      "botMsg": "Yes! It shipped today at 2 pm. Your tracking code is BR90311. Anything else I can help with?",
+      "botMeta": "Answered automatically in 2s",
+      "flowTitle": "Order automation",
+      "flowSteps": [
+        "Order received",
+        "Posted to the ERP",
+        "Invoice issued"
+      ],
+      "caption": "Illustration of an AI assistant on WhatsApp connected to the company system"
+    },
+    "display": [
+      "Software.",
+      "Automation.",
+      "Applied AI."
+    ],
+    "globeCaption": "Caxias do Sul, Brazil · working with companies in Brazil and abroad",
+    "ctaWork": "See the work"
+  },
+  "availability": {
+    "overline": "Schedule",
+    "status": {
+      "open": "Open for projects",
+      "limited": "Limited availability",
+      "booked": "Fully booked"
+    },
+    "nextStart": "Next start: {month}",
+    "check": "Check my schedule",
+    "note": "I take on a few projects at a time so each one gets my full attention."
+  },
+  "services": {
+    "label": "Services",
+    "title": "What I can build for your business",
+    "subtitle": "From an AI assistant to a complete management system. Every service has a real project behind it that you can open and try.",
+    "example": "Real example",
+    "cta": "Don't see exactly what you need? Tell me the problem and I'll tell you how I'd solve it.",
+    "items": [
+      {
+        "title": "AI assistants and WhatsApp bots",
+        "body": "WhatsApp bots and AI assistants that serve your customers around the clock, read contracts, PDFs and spreadsheets, and answer with your company's information.",
+        "examples": [
+          "AI WhatsApp bot on the official Meta API",
+          "Automated support that hands off to a human when needed",
+          "Search, summaries and data extraction from documents"
+        ]
+      },
+      {
+        "title": "Custom systems and web platforms",
+        "body": "Software shaped around how your company works, instead of bending the business to fit an off-the-shelf tool. It runs in the browser, with logins, permissions and its own data, and is mobile-ready.",
+        "examples": [
+          "Customers, orders, inventory and scheduling",
+          "Customer portals, internal tools and admin panels",
+          "Approval flows, signatures and reports",
+          "Hosting, domain and deployment set up"
+        ]
+      },
+      {
+        "title": "Automation, integrations and data",
+        "body": "I take the repetitive work off your team's hands, connect one system to another and turn scattered company data into clear dashboards and forecasts that help you decide.",
+        "examples": [
+          "Integrations between systems, spreadsheets and APIs",
+          "Automatic reports and alerts by email and WhatsApp",
+          "Sales, operations and finance dashboards",
+          "Demand, failure and KPI forecasting"
+        ]
+      },
+      {
+        "title": "Computer vision and custom AI",
+        "body": "Cameras and images turned into information: quality inspection, object detection and real-time monitoring.",
+        "examples": [
+          "Visual inspection and defect detection",
+          "License plate reading and object counting",
+          "AI models trained for your use case"
+        ]
+      }
+    ],
+    "deliverablesLabel": "What you get"
   },
   "about": {
-    "label": "About Me",
-    "modelTag": "X1 CARBON · GEN 01",
-    "roleTitle": "AI Engineer & Full-Stack Developer",
-    "roleSubtitle": "// Data-driven · Scalable · Impactful",
-    "statusAria": "Availability and focus areas",
-    "statusAvailable": "Available for work",
-    "statusFullStack": "Full-Stack",
-    "statusAiMl": "AI / ML",
-    "bodyBeforeStrong1": "Experience delivering ",
-    "bodyStrong1": "data-driven products",
-    "bodyBetween": " and intelligent systems. Combining strong engineering fundamentals with a practical approach to AI, building solutions that are ",
-    "bodyStrong2": "scalable, reliable, and impactful.",
-    "readMore": "Read More"
+    "label": "About me",
+    "roleTitle": "AI and full-stack developer",
+    "bodyBeforeStrong1": "Before writing any code, ",
+    "bodyStrong1": "I learn how your business runs",
+    "bodyBetween": ". Then I build the system it needs and stay with it until it is ",
+    "bodyStrong2": "live, working and easy to use.",
+    "readMore": "Let's talk",
+    "title": "Engineering with a personal approach.",
+    "educationLabel": "Education",
+    "certLabel": "International certifications",
+    "photoCaption": "AI and full-stack developer · Caxias do Sul, Brazil",
+    "intro1": "I'm Sidnei Almeida, an AI and full-stack developer. Before writing any code, I learn how your business works. Then I design, build and ship the system it needs.",
+    "intro2": "From the first conversation to delivery, you talk directly to me, with no middlemen. I stay with the project until it is live, working and easy to use.",
+    "location": "Caxias do Sul, Brazil",
+    "certSummaryLabel": "Certifications",
+    "talk": "Let's talk about your project"
   },
-  "experience": {
-    "label": "Experience & Impact",
-    "featuredProducts": "Featured AI Products",
-    "projectsDelivered": "Projects Delivered",
-    "technologies": "Technologies",
-    "liveDemosCoverage": "Live Demo Coverage"
-  },
-  "whatIDo": {
-    "label": "What I Do",
+  "whyMe": {
+    "label": "Why work with me",
     "items": [
-      "AI Strategy & Solution Design",
-      "Machine Learning & Data Science",
-      "Full-Stack Web Development",
-      "Cloud Architecture & DevOps",
-      "Data Engineering & Analytics"
+      "You talk directly to the developer, no middleman",
+      "Real AI, already running in a production product",
+      "Projects with live demos you can try first",
+      "The code and documentation are yours from day one"
+    ],
+    "stats": {
+      "projects": "Projects delivered",
+      "aiProducts": "AI products",
+      "liveDemos": "With a live demo",
+      "languages": "Working languages"
+    }
+  },
+  "process": {
+    "label": "How it works",
+    "title": "From first message to a live system",
+    "subtitle": "A simple process with no surprises along the way.",
+    "steps": [
+      {
+        "title": "First conversation",
+        "body": "Tell me about the problem on WhatsApp or through the form. No commitment and no technical jargon."
+      },
+      {
+        "title": "Proposal",
+        "body": "I send the scope, timeline and price in writing. You decide with everything on the table."
+      },
+      {
+        "title": "Development",
+        "body": "The code lives in your company's repository from day one. You follow progress on a live version and give feedback along the way, not just at the end."
+      },
+      {
+        "title": "Delivery and support",
+        "body": "I deploy the system, hand over the documentation and show you how to use it. After that, a support period agreed in the proposal covers fixes and questions."
+      }
+    ]
+  },
+  "credentials": {
+    "label": "Credentials",
+    "title": "The training behind your project",
+    "subtitle": "Certifications from world-class universities and companies, an MBA in Data Science and AI at USP/ESALQ and a Computer Science degree at FIAP.",
+    "education": {
+      "usp": {
+        "degree": "MBA, Data Science, Artificial Intelligence & Analytics",
+        "status": "In progress · 2025–2027"
+      },
+      "fiap": {
+        "degree": "BSc, Computer Science",
+        "status": "In progress · 2026–2030"
+      },
+      "ifrs": {
+        "degree": "Associate degree, Business Administration & Management",
+        "status": "Completed · 2025"
+      }
+    },
+    "statLabel": "certifications",
+    "statDetail": "{universities} universities · {companies} tech companies",
+    "wallLabel": "Knowledge certified by"
+  },
+  "faq": {
+    "items": [
+      {
+        "q": "How much does a project cost?",
+        "a": "It depends on the size and on what the system needs to do. After a short conversation I send a written proposal with scope, timeline and price, with no commitment."
+      },
+      {
+        "q": "How long does it take?",
+        "a": "Simple automations usually take a few weeks; platforms and AI systems take longer. The exact timeline comes in the proposal."
+      },
+      {
+        "q": "Do I need to understand technology?",
+        "a": "No. You explain your business problem and I turn it into a solution. Everything is explained without jargon."
+      },
+      {
+        "q": "Do you work with companies outside Brazil?",
+        "a": "Yes. I work remotely and serve clients in English, Portuguese and Spanish."
+      },
+      {
+        "q": "Do I own the system?",
+        "a": "Yes. The code lives in your company's repository from day one, and at the end you also get the access credentials and the documentation."
+      },
+      {
+        "q": "What happens after delivery?",
+        "a": "Every project includes a support period agreed in the proposal. After that, we can set up maintenance and new features as the business grows."
+      },
+      {
+        "q": "What if you become unavailable?",
+        "a": "The system doesn't depend on me to keep going: the code is in your company's repository, with documentation, so any developer can pick it up."
+      }
     ]
   },
   "projects": {
-    "label": "Selected Work",
-    "title": "Featured Projects",
-    "subtitle": "A curated selection of production-inspired AI projects across RAG, computer vision, recommendation systems and analytics.",
-    "viewMore": "View More",
-    "pageLabel": "All Work",
-    "pageTitle": "Projects",
-    "pageSubtitle": "All {count} projects, from production AI systems to full-stack applications.",
+    "label": "Projects",
+    "title": "Selected work",
+    "subtitle": "A selection of systems, products and AI solutions. Every one is live, with a public demo you can try.",
+    "viewMore": "View all projects",
+    "pageLabel": "Portfolio",
+    "pageTitle": "All projects",
+    "pageSubtitle": "The complete archive: {count} published projects, from production AI systems to computer vision and finance applications.",
     "projectsCount": "Projects",
     "filterAll": "All",
     "filters": {
       "all": "All",
-      "ml": "Machine Learning",
-      "recommender": "Recommender",
-      "cv": "Computer Vision",
-      "rag": "RAG / LLM",
-      "frontend": "Front-End",
-      "anomaly": "Anomaly Detection",
-      "financial": "Financial Analytics",
-      "dashboards": "Dashboards"
+      "rag": "Generative AI",
+      "cv": "Computer vision",
+      "industrial": "Industry",
+      "financial": "Finance",
+      "ml": "Machine Learning"
     },
     "noResults": "No projects found for this filter.",
-    "liveDemo": "Live Demo",
+    "liveDemo": "Live demo",
     "source": "Source",
     "liveDemoAria": "Live demo for {title}",
     "sourceAria": "Source code for {title}",
     "openProjectAria": "Open {title}",
     "screenshotAlt": "{title} screenshot",
-    "details": "Details",
+    "details": "View project",
     "detailsAria": "View details for {title}",
     "close": "Close",
     "closeAria": "Close project details",
@@ -100,65 +258,10 @@
     "nextProject": "Next project",
     "counter": "{index} / {total}",
     "openDemo": "Open live demo",
-    "viewSource": "View source on GitHub"
-  },
-  "resume": {
-    "label": "Résumé",
-    "downloadBtn": "Download PDF",
-    "sections": {
-      "summary": "Professional Summary",
-      "experience": "Professional Experience",
-      "projects": "Key Technical Projects",
-      "education": "Education",
-      "skills": "Skills & Tools",
-      "certifications": "Certifications",
-      "languages": "Languages"
-    },
-    "present": "Present",
-    "stack": "Stack",
-    "pageTitle": "Sidnei Almeida | Resume",
-    "clientPrefix": "Client",
-    "rolePrefix": "Role",
-    "projectPrefix": "Project",
-    "credentialId": "Credential ID",
-    "languageNames": {
-      "pt": "Portuguese",
-      "en": "English",
-      "es": "Spanish"
-    },
-    "languageLevels": {
-      "native": "Native",
-      "c2": "Proficient (C2)",
-      "c1": "Advanced (C1)",
-      "b2": "Upper-intermediate (B2)",
-      "b1": "Intermediate (B1)",
-      "a2": "Elementary (A2)"
-    }
-  },
-  "resumePrint": {
-    "savePdf": "Download PDF",
-    "generatingPdf": "Generating PDF…",
-    "generatedFrom": "Generated from sidnei-almeida.github.io/resume",
-    "sections": {
-      "summary": "Professional Summary",
-      "experience": "Experience",
-      "projects": "Key Technical Projects",
-      "education": "Education",
-      "skills": "Skills",
-      "certifications": "Certifications",
-      "languages": "Languages"
-    }
-  },
-  "skills": {
-    "label": "Skills",
-    "title": "Technical Skills",
-    "groups": {
-      "dataScienceAI": "Data Science & AI",
-      "dataEngineering": "Data Engineering",
-      "fullStack": "Full-Stack Development",
-      "visualization": "Analytics & Business",
-      "cloudMlops": "Cloud, MLOps & DevOps"
-    }
+    "viewSource": "View source on GitHub",
+    "filtersLabel": "Filter by area",
+    "featuredLabel": "Featured project",
+    "countUnit": "projects"
   },
   "techStack": {
     "label": "Tech Stack",
@@ -167,45 +270,62 @@
   },
   "contact": {
     "label": "Contact",
-    "title": "Let's build something intelligent together.",
-    "subtitle": "Open to AI Engineering roles, freelance projects, and collaborations. If you're building something with machine learning, computer vision, or LLMs, I'd be glad to connect.",
-    "btnPrimary": "Get in Touch",
+    "title": "Have a project in mind? Let's talk.",
+    "subtitle": "Tell me what you need and I will reply with the next steps. The first conversation comes with no commitment.",
+    "btnPrimary": "Get a quote",
+    "btnWhatsapp": "Message on WhatsApp",
     "github": "GitHub",
     "linkedin": "LinkedIn",
-    "sendMessage": "Send a Message"
+    "band": "Ready to get your project off the ground?"
   },
   "contactPage": {
-    "back": "Back to portfolio",
-    "title": "Let's Talk",
-    "subtitle": "Open to AI Engineering roles, freelance projects, and collaborations. If you're building something with machine learning, computer vision, or LLMs, I'd be glad to connect and contribute.",
-    "basedIn": "Based in",
-    "sendMessageLabel": "Send a Message",
-    "formIntro": "Share a brief about your project, opportunity, or question. I typically respond within 1–2 business days.",
-    "availabilityLabel": "Availability",
-    "availabilityValue": "Open to AI Engineering, Full-stack, Data Science and freelance projects.",
+    "back": "Back to home",
+    "title": "Get a quote",
+    "subtitle": "Tell me a little about your business and what you need. I will reply with the next steps and, if it makes sense, a written proposal.",
+    "sendMessageLabel": "About the project",
+    "formIntro": "The more detail you share, the more precise the proposal. I usually reply within 1–2 business days.",
+    "whatsappLabel": "Prefer WhatsApp?",
+    "whatsappCta": "Message on WhatsApp",
+    "availabilityLabel": "Services",
+    "availabilityValue": "AI, automations, management platforms, web apps and dashboards.",
     "responseLabel": "Response",
     "responseValue": "Usually within 1–2 business days.",
     "workModeLabel": "Work mode",
-    "workModeValue": "Remote / Hybrid"
+    "workModeValue": "Remote · Worldwide"
   },
   "contactForm": {
     "name": "Name",
     "email": "Email",
-    "message": "Message",
+    "phone": "WhatsApp / phone (optional)",
+    "phonePlaceholder": "+1 555 000 0000",
+    "service": "What do you need?",
+    "servicePlaceholder": "Choose an option",
+    "serviceOther": "Something else / not sure yet",
+    "message": "Tell me about the project",
     "namePlaceholder": "Your name",
-    "emailPlaceholder": "your@email.com",
-    "messagePlaceholder": "Tell me about your project, role, or collaboration idea…",
+    "emailPlaceholder": "you@company.com",
+    "messagePlaceholder": "What your company does, the problem you want to solve and any deadline…",
     "sending": "Sending…",
-    "submit": "Send Message",
-    "success": "Message sent successfully.",
+    "submit": "Send request",
+    "success": "Request sent. I'll get back to you soon.",
     "error": "Error sending. Please try again."
   },
+  "whatsapp": {
+    "fabLabel": "Chat on WhatsApp",
+    "message": "Hi Sidnei! I saw your website and would like to talk about a project.",
+    "scheduleMessage": "Hi Sidnei! I would like to check your availability for a project."
+  },
   "footer": {
+    "tagline": "AI, automations and custom software for businesses.",
     "rights": "All rights reserved.",
     "ariaLabel": "Footer",
     "githubAria": "GitHub",
     "linkedinAria": "LinkedIn",
-    "emailAria": "Email"
+    "emailAria": "Email",
+    "navLabel": "Navigation",
+    "contactLabel": "Contact",
+    "socialLabel": "Social",
+    "backToTop": "Back to top"
   },
   "aria": {
     "mainNav": "Main",
@@ -214,103 +334,29 @@
     "closeMenu": "Close menu"
   },
   "meta": {
-    "title": "Sidnei Almeida | AI Engineer & Full-Stack Developer",
-    "description": "AI Engineer and Full-Stack Developer based in Brazil. I build production machine learning systems for computer vision, RAG and LLM applications, deep learning and data pipelines, using Python, PyTorch, TensorFlow, LangChain, FastAPI and Docker. Every project ships with a live demo.",
-    "keywords": "AI Engineer, Machine Learning Engineer, Full-Stack Developer, Computer Vision, Deep Learning, LLM, RAG, Retrieval-Augmented Generation, LangChain, Generative AI, AI Agents, Prompt Engineering, PyTorch, TensorFlow, YOLOv8, OpenCV, Python, FastAPI, Docker, Data Engineering, ETL, MLOps, Data Science, Hugging Face, Vector Databases, Sidnei Almeida, Brazil, Remote"
+    "title": "Sidnei Almeida | Custom software, automations and AI for businesses",
+    "description": "Freelance AI and full-stack developer. I build management platforms, AI assistants for documents and customer support, automations, web apps and dashboards for companies in Brazil and worldwide. Get a quote.",
+    "keywords": "freelance developer, custom software development, management system, business process automation, system integration, AI chatbot, AI for business, AI assistant, web application development, WhatsApp chatbot, dashboards, data analytics, computer vision, full-stack developer, hire AI developer, Sidnei Almeida, Brazil, remote"
   },
-  "resumeData": {
-    "title": "AI Engineer & Full-Stack Developer",
-    "subtitle": "AI-Driven Solutions & Data Strategy",
-    "location": "Caxias do Sul, RS",
-    "summary": "AI Engineer and Full-Stack Developer building production machine learning systems end to end. Today I am the sole developer of DOQYN, a multi-tenant document intelligence SaaS, owning everything from the LLM and OCR pipeline to the React frontend and the containerised infrastructure it runs on. Experience across computer vision (YOLOv8, U-Net, CNNs), deep learning (LSTM, GANs, Transformers) and LLM applications such as RAG pipelines, AI agents and prompt engineering with LangChain, Groq and Hugging Face. Comfortable across the full data lifecycle: web scraping, ETL, SQL and NoSQL modelling, model training, and deployment with FastAPI, Docker and CI/CD on AWS, Google Cloud and Cloudflare. IBM-certified in AI Engineering and Generative AI Engineering, currently taking an MBA in Data Science & AI at USP/ESALQ and a BSc in Computer Science at FIAP.",
-    "experience": [
-      {
-        "title": "AI Engineer & Full-Stack Developer",
-        "company": "DOQYN",
-        "period": "2026 - Present",
-        "engagements": [
-          {
-            "client": "DOQYN, Document Intelligence SaaS",
-            "role": "Sole Developer (AI, Backend, Frontend & Infrastructure)",
-            "project": "Designed and built a multi-tenant document intelligence platform end to end: AI-assisted classification and metadata extraction, OCR, e-signature, versioning, sharing, audit trail and governance rules.",
-            "achievements": [
-              "Sole developer across two TypeScript services, the document platform and a dedicated identity microservice, owning architecture, AI pipeline, API, frontend and production infrastructure",
-              "Built the AI layer: Groq LLM inference for document classification and metadata extraction, with Google Cloud Vision OCR, running as asynchronous Redis/BullMQ workers",
-              "Designed the multi-tenant data architecture on MongoDB with per-tenant isolation, alongside a Fastify/PostgreSQL identity service with Argon2 hashing, HttpOnly cookie sessions, OAuth (Google, Microsoft), role-based access control and encrypted PII",
-              "Built the React 19 and TypeScript frontend with TanStack Query, Zustand, React Hook Form and Zod, backed by Cloudflare R2 (S3-compatible) storage with presigned uploads",
-              "Runs production infrastructure: a containerised Docker Compose stack on a self-managed VPS behind nginx, with connection pooling and Prometheus/Grafana observability"
-            ]
-          }
-        ]
-      },
-      {
-        "title": "Data Solutions Engineer & Full-Stack Developer",
-        "company": "Freelance",
-        "period": "2021 - Present",
-        "engagements": [
-          {
-            "client": "Outlier AI, AI training and model evaluation platform",
-            "role": "AI Trainer / LLM Evaluator",
-            "project": "Supported AI model training by evaluating, annotating, and improving model responses across reasoning, factuality, and instruction-following tasks.",
-            "achievements": [
-              "Evaluated AI responses for accuracy, clarity, safety, and instruction-following",
-              "Compared model outputs and identified hallucinations, reasoning errors, and inconsistencies",
-              "Provided structured annotations and feedback to improve LLM training data quality",
-              "Rewrote and refined responses based on project guidelines"
-            ]
-          },
-          {
-            "client": "Slimo, HealthTech startup",
-            "role": "Data Engineer / Data Scientist",
-            "project": "Architected the complete data infrastructure for a nutritional tracking application (mobile and web).",
-            "achievements": [
-              "Contributed to the development of a computer vision model for food segmentation and calorie estimation",
-              "Designed and deployed the relational database (SQL) schema from scratch, ensuring 3NF normalization for user logs, nutritional tables, and biometric data",
-              "Built ETL pipelines to scrape, clean, and ingest nutritional datasets",
-              "Established data cleaning standards to support the calorie recommendation engine"
-            ]
-          }
-        ]
-      }
-    ],
-    "education": [
-      {
-        "degree": "Bachelor of Science, Computer Science, Data Science, AI & Platform Engineering",
-        "institution": "FIAP",
-        "period": "Jun 2026 - Jun 2030"
-      },
-      {
-        "degree": "MBA, Data Science, Artificial Intelligence & Analytics",
-        "institution": "University of São Paulo (USP / ESALQ)",
-        "period": "Apr 2025 - Dec 2027"
-      },
-      {
-        "degree": "Associate of Applied Science, Business Administration & Management",
-        "institution": "Federal Institute of Rio Grande do Sul (IFRS), Caxias do Sul",
-        "period": "Mar 2019 - Dec 2025"
-      }
-    ],
-    "projects": [
-      {
-        "title": "DocMind: Intelligent Document Assistant",
-        "category": "RAG / NLP",
-        "description": "Developed a Retrieval-Augmented Generation (RAG) system allowing users to query PDF documents using natural language."
-      },
-      {
-        "title": "Industrial Anomaly Detection: Computer Vision & IoT",
-        "category": "Computer Vision",
-        "description": "Built a \"Black Piano\" anomaly detection system for semiconductor manufacturing (SECOM) and a defect detection model for industrial bottling (MVTec AD)."
-      },
-      {
-        "title": "FluxForecast: Industrial Predictive Modeling",
-        "category": "Time Series / Deep Learning",
-        "description": "Created a time-series forecasting system to predict liquid flow in pipeline systems, visualizing output via a real-time dashboard."
-      },
-      {
-        "title": "Advanced Computer Vision Suites",
-        "category": "Computer Vision",
-        "description": "Deployed high-precision vision models including a License Plate Recognition system (99.69% precision) and real-time emotion analysis."
-      }
+  "agent": {
+    "launcherLabel": "Open AI assistant",
+    "launcherText": "Ask the AI",
+    "title": "AI assistant",
+    "subtitle": "Services, process and schedule",
+    "greeting": "Hi! I'm Sidnei's AI assistant. Ask about his services, how a project works or his schedule.",
+    "placeholder": "Type your question…",
+    "send": "Send",
+    "thinking": "Thinking…",
+    "error": "I couldn't answer right now. Try again or message Sidnei on WhatsApp.",
+    "busy": "Too many questions right now. Try again in a few minutes or use WhatsApp.",
+    "disclaimer": "Answers are AI-generated and may contain mistakes.",
+    "handoffCta": "Message on WhatsApp",
+    "close": "Close",
+    "suggestionsLabel": "Common questions",
+    "suggestions": [
+      "Do you build AI WhatsApp bots?",
+      "How does a project work?",
+      "When can you start?"
     ]
   }
 }

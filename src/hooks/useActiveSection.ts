@@ -3,8 +3,9 @@ import { useLocation } from 'react-router-dom';
 
 export const HOME_SECTION_IDS = [
   'home',
+  'services',
   'projects',
-  'skills',
+  'process',
   'about',
   'contact',
 ] as const;

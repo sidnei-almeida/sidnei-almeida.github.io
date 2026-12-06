@@ -1,142 +1,128 @@
-import { Globe, MapPin } from 'lucide-react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { profile } from '../../data/profile';
-import { HeroPortrait } from './HeroPortrait';
+import { issuers } from '../../data/credentials';
 import {
   heroBodyVariant,
   heroCtaVariant,
-  heroImageVariant,
   heroLeftContainer,
   heroOverlineVariant,
   heroSidebarVariant,
   heroTitleVariant,
 } from '../../lib/motion';
 import { useTranslation } from '../../i18n/useTranslation';
-import { Button } from '../ui/Button';
-import { DownloadTextLink } from '../ui/DownloadTextLink';
+import { AVAILABILITY_DOT_CLASS, getAvailability } from '../../lib/availability';
+import { LineLink } from '../ui/LineLink';
+import { FlowRibbon } from '../visual/FlowRibbon';
 
-function Headline() {
-  const { t } = useTranslation();
-
-  return (
-    <h1 className="type-hero-headline w-full text-pretty text-[32px] leading-[1.04] text-ink-bright sm:text-[36px] lg:text-[42px] xl:text-[46px] 2xl:text-[48px]">
-      {t.hero.headline1}{' '}
-      {t.hero.headline2}{' '}
-      <span className="text-accent">{t.hero.highlight1}</span>{' '}
-      {t.hero.headline3}{' '}
-      <span className="text-accent">{t.hero.highlight2}</span>{' '}
-      {t.hero.headline4}
-    </h1>
-  );
-}
-
-function HeroOverline() {
-  const { t } = useTranslation();
+/** Quiet status line: schedule status and next start, linking to ask. */
+function AvailabilityLine() {
+  const { t, currentLang } = useTranslation();
+  const availability = getAvailability(t, currentLang);
+  const external = availability.checkHref.startsWith('http');
 
   return (
-    <motion.p
-      variants={heroOverlineVariant}
-      className="type-section-label flex items-center text-ink-label"
+    <a
+      href={availability.checkHref}
+      target={external ? '_blank' : undefined}
+      rel={external ? 'noopener noreferrer' : undefined}
+      className="inline-flex max-w-full items-center gap-3 text-[13px] text-ink-label transition-colors duration-500 hover:text-white"
     >
-      <span className="mr-3.5 inline-block h-px w-5 bg-accent" aria-hidden />
-      {t.hero.label}
-    </motion.p>
+      <span className={AVAILABILITY_DOT_CLASS[availability.status]} aria-hidden />
+      <span className="text-ink-secondary">{availability.label}</span>
+      {availability.nextStart && <span className="truncate">— {availability.nextStart}</span>}
+    </a>
   );
 }
 
-type HeroMetaItemProps = {
-  icon?: typeof MapPin;
-  overline: string;
-  value: string;
-  showDot?: boolean;
-};
+/** Institutions behind the certifications, as white silhouettes. */
+function TrustStrip() {
+  const { t } = useTranslation();
 
-function HeroMetaItem({ icon: Icon, overline, value, showDot }: HeroMetaItemProps) {
   return (
-    <div className="flex items-center gap-4 border-b border-line px-4 py-4 last:border-b-0 lg:gap-5 lg:px-5 lg:py-[18px]">
-      <div className="flex w-5 shrink-0 items-center justify-center">
-        {showDot ? (
-          <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
-        ) : (
-          Icon && <Icon className="h-3.5 w-3.5 text-ink-muted" strokeWidth={1.5} aria-hidden />
-        )}
-      </div>
-      <div className="min-w-0">
-        <p className="text-[9px] font-medium uppercase leading-none tracking-[0.22em] text-ink-muted">
-          {overline}
-        </p>
-        <p className="mt-1.5 text-[10px] font-medium uppercase leading-none tracking-[0.18em] text-ink-label">
-          {value}
-        </p>
-      </div>
-    </div>
+    <motion.div
+      variants={heroSidebarVariant}
+      className="flex flex-col gap-6 border-t border-line py-8 lg:flex-row lg:items-center lg:gap-12"
+    >
+      <p className="type-section-label shrink-0 text-ink-label">{t.credentials.wallLabel}</p>
+      <ul className="flex flex-wrap items-center gap-x-10 gap-y-6 lg:flex-1 lg:justify-between lg:gap-x-8">
+        {issuers.map((issuer) => (
+          <li key={issuer.name} className="flex items-center">
+            <img
+              src={issuer.logo}
+              alt={issuer.name}
+              title={issuer.name}
+              style={{ height: Math.round(issuer.logoHeight * 0.8) }}
+              className="credential-logo credential-logo--inverse w-auto"
+              loading="lazy"
+              decoding="async"
+            />
+          </li>
+        ))}
+      </ul>
+    </motion.div>
   );
 }
 
-export function HeroSection({ compactFoot = false }: { compactFoot?: boolean }) {
+export function HeroSection() {
   const { t } = useTranslation();
   const reduceMotion = useReducedMotion();
-  const columnPad = compactFoot ? 'py-10 lg:py-11' : 'py-12 lg:py-14';
+  const [first, second, third] = t.hero.display;
 
   return (
-    <section id="home" className="section-border relative w-full overflow-hidden bg-canvas">
-      <div className="wide-container grid w-full grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(440px,0.78fr)_minmax(220px,0.3fr)] lg:items-stretch lg:gap-x-12 xl:gap-x-14">
-        <motion.div
-          initial={reduceMotion ? false : 'hidden'}
-          animate="visible"
-          variants={heroLeftContainer}
-          className={`flex min-w-0 flex-col justify-center ${columnPad}`}
-        >
-          <HeroOverline />
-          <motion.div variants={heroTitleVariant} className="mt-6 lg:mt-7">
-            <Headline />
-          </motion.div>
-          <motion.p variants={heroBodyVariant} className="type-body mt-5 max-w-[560px] text-ink-body lg:mt-6">
+    <section id="home" className="hero-surface relative w-full overflow-hidden">
+      {/* Graphic: bleeds off the right edge, behind the text on small screens */}
+      <motion.div
+        initial={reduceMotion ? false : { opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 2, ease: [0.33, 1, 0.68, 1] }}
+        className="pointer-events-none absolute inset-y-0 right-0 w-full opacity-40 lg:w-[68%] lg:opacity-100"
+        aria-hidden
+      >
+        <FlowRibbon />
+      </motion.div>
+
+      {/* Always fills the screen below the navbar */}
+      <motion.div
+        initial={reduceMotion ? false : 'hidden'}
+        animate="visible"
+        variants={heroLeftContainer}
+        className="page-container relative flex min-h-[calc(100svh-72px)] flex-col"
+      >
+        <div className="flex flex-1 flex-col justify-center py-16 lg:py-20">
+          <motion.p variants={heroOverlineVariant} className="type-section-label flex items-center gap-5 text-ink-label">
+            <span>{t.hero.label}</span>
+            <span className="hidden h-px w-16 bg-line-soft sm:block" aria-hidden />
+          </motion.p>
+
+          <motion.h1
+            variants={heroTitleVariant}
+            className="type-display mt-10 text-[13vw] text-ink-primary sm:text-[10vw] lg:text-[7.4vw] 2xl:text-[150px]"
+          >
+            <span className="block">{first}</span>
+            <span className="block">{second}</span>
+            <span className="block text-ink-label">{third}</span>
+          </motion.h1>
+
+          <motion.p
+            variants={heroBodyVariant}
+            className="mt-10 max-w-[480px] text-[17px] leading-[1.65] text-ink-secondary 2xl:text-[18px]"
+          >
             {t.hero.body}
           </motion.p>
-          <motion.div
-            variants={heroCtaVariant}
-            className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3 lg:mt-8"
-          >
-            <Button href="#projects" variant="outline" className="h-[44px] px-6">
-              {t.hero.ctaPrimary}
-            </Button>
-            <DownloadTextLink href={profile.resumeUrl} target="_blank" rel="noopener noreferrer">
-              {t.hero.ctaSecondary}
-            </DownloadTextLink>
+
+          <motion.div variants={heroCtaVariant} className="mt-12 flex flex-wrap items-center gap-x-12 gap-y-5">
+            <LineLink href="/contact">{t.hero.ctaPrimary}</LineLink>
+            <LineLink href="#projects" muted>
+              {t.hero.ctaWork}
+            </LineLink>
           </motion.div>
-        </motion.div>
 
-        <motion.div
-          initial={reduceMotion ? false : 'hidden'}
-          animate="visible"
-          variants={heroImageVariant}
-          className="relative flex min-h-[340px] items-end justify-center overflow-hidden bg-canvas sm:min-h-[380px] lg:h-full lg:min-h-0"
-        >
-          <HeroPortrait alt={t.hero.portraitAlt} />
-        </motion.div>
+          <motion.div variants={heroCtaVariant} className="mt-14">
+            <AvailabilityLine />
+          </motion.div>
+        </div>
 
-        <motion.aside
-          initial={reduceMotion ? false : 'hidden'}
-          animate="visible"
-          variants={heroSidebarVariant}
-          className={`flex flex-col justify-center lg:max-w-[260px] lg:justify-self-end lg:self-stretch xl:max-w-[280px] ${columnPad}`}
-        >
-          <div className="border border-line bg-panel/20">
-            <HeroMetaItem
-              icon={MapPin}
-              overline={t.hero.metaBasedIn}
-              value={t.hero.metaBasedInValue}
-            />
-            <HeroMetaItem
-              overline={t.hero.metaAvailableFor}
-              value={t.hero.metaAvailableValue}
-              showDot
-            />
-            <HeroMetaItem icon={Globe} overline={t.hero.metaOpenTo} value={t.hero.metaOpenToValue} />
-          </div>
-        </motion.aside>
-      </div>
+        <TrustStrip />
+      </motion.div>
     </section>
   );
 }

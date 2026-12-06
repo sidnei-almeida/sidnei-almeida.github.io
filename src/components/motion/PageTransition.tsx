@@ -12,7 +12,7 @@ export function PageTransition({ children }: PageTransitionProps) {
   return (
     <motion.div
       className="flex w-full flex-1 flex-col"
-      initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+      initial={reduceMotion ? false : { opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       exit={reduceMotion ? undefined : { opacity: 0, y: -4, transition: pageExitTransition }}
       transition={pageTransition}

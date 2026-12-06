@@ -1,12 +1,9 @@
-export type ProjectFilterCategory =
-  | 'ml'
-  | 'cv'
-  | 'rag'
-  | 'recommender'
-  | 'frontend'
-  | 'anomaly'
-  | 'financial'
-  | 'dashboards';
+/**
+ * Domain filters for the portfolio. Each project lists every domain it really
+ * belongs to (checked against its description and stack); a filter is only
+ * shown when at least one project uses it.
+ */
+export type ProjectFilterCategory = 'rag' | 'cv' | 'industrial' | 'financial' | 'ml';
 
 export type ProjectFilter = 'all' | ProjectFilterCategory;
 
@@ -39,14 +36,11 @@ export type Project = {
 
 export const PROJECT_FILTERS: { value: ProjectFilter; labelKey: ProjectFilter }[] = [
   { value: 'all', labelKey: 'all' },
-  { value: 'ml', labelKey: 'ml' },
-  { value: 'recommender', labelKey: 'recommender' },
-  { value: 'cv', labelKey: 'cv' },
   { value: 'rag', labelKey: 'rag' },
-  { value: 'anomaly', labelKey: 'anomaly' },
+  { value: 'cv', labelKey: 'cv' },
+  { value: 'industrial', labelKey: 'industrial' },
   { value: 'financial', labelKey: 'financial' },
-  { value: 'dashboards', labelKey: 'dashboards' },
-  { value: 'frontend', labelKey: 'frontend' },
+  { value: 'ml', labelKey: 'ml' },
 ];
 
 /** Portfolio projects — live demos linked from cards */
@@ -60,7 +54,7 @@ export const projects: Project[] = [
     fullDescription:
       'DOQYN started from a simple frustration: companies drown in documents nobody can find when they matter. The platform takes whatever lands in it, PDFs, Office files, scans, even video, and runs an OCR cascade with a vision fallback before an LLM classifies the document, extracts its metadata and flags deadlines and duplicates. From there it behaves like a complete product rather than a demo: batch uploads through a background queue, review and approval flows, a legally compliant e-signature with audit trail, QR codes for public or restricted access and notifications by e-mail and WhatsApp. It is multi-tenant with usage-based billing and a trilingual interface, built solo on React and TypeScript over a Node.js API, MongoDB Atlas, Redis workers and S3 storage, and it runs in production behind nginx and Cloudflare with encrypted daily backups.',
     category: 'AI SaaS / Document Intelligence',
-    filterCategories: ['rag', 'dashboards', 'frontend'],
+    filterCategories: ['rag'],
     tags: ['React', 'TypeScript', 'Node.js', 'MongoDB', 'Redis', 'LLM / OCR', 'Docker'],
     featured: true,
     image: '/assets/projects/doqyn.webp',
@@ -90,7 +84,7 @@ export const projects: Project[] = [
     fullDescription:
       'DocMind is a document assistant that only answers from what you gave it. Each group of PDFs becomes an isolated workspace with its own FAISS index, so evidence from one project never leaks into another. Questions go through MMR retrieval over MiniLM embeddings and are answered by Llama 3.3 70B via Groq, with citation chips that point to the exact page. A side panel exposes what is usually hidden: retrieval latency, a confidence bar, the stack configuration and the chunks that backed the last answer. The React front end talks to a FastAPI service on Hugging Face Spaces and waits on a splash screen until the Space is warm.',
     category: 'AI / RAG',
-    filterCategories: ['rag', 'dashboards'],
+    filterCategories: ['rag'],
     tags: ['React', 'FastAPI', 'FAISS', 'LangChain', 'Groq'],
     featured: true,
     image: '/assets/projects/docmind_image.webp',
@@ -120,7 +114,7 @@ export const projects: Project[] = [
     fullDescription:
       'This dashboard replays the SECOM semiconductor dataset as if it were a live sensor feed from a fab. Every tick, one of 1,567 wafer samples with 590 sensor readings goes through a dense autoencoder; its reconstruction error becomes a 0 to 100 risk score, and anything above 60 raises an alert with a recommended action. The operator can start, pause, speed up or inject a real failing sample, and an event log keeps the audit trail with severity and scoring source. It is built on Next.js and Recharts with the Keras model served from a FastAPI endpoint, and a boot screen holds the UI until that endpoint is healthy, so a cold start never shows a broken dashboard.',
     category: 'Industrial ML',
-    filterCategories: ['anomaly', 'dashboards'],
+    filterCategories: ['industrial', 'ml'],
     tags: ['Next.js', 'FastAPI', 'Keras', 'TensorFlow'],
     featured: true,
     image: '/assets/projects/real-time-industrialk-anomaly.webp',
@@ -150,9 +144,9 @@ export const projects: Project[] = [
     fullDescription:
       'A tactical console for watching camera feeds and catching weapons as they appear. A YOLOv8 model trained on guns, knives and masked persons runs entirely in the browser through ONNX Runtime inside a Web Worker, which took the interface from 2 to a steady 60 frames per second with no long tasks on the main thread. Detections feed a threat engine that weighs class, confidence, persistence across frames and context, then grades the scene from low to critical. Six demo CCTV feeds, an incident queue with review and false-alarm actions, and confidence-trend analytics complete the picture. The static front end and a light Node API deploy together on Vercel.',
     category: 'Computer Vision / Security AI',
-    filterCategories: ['cv', 'dashboards'],
+    filterCategories: ['cv'],
     tags: ['YOLOv8', 'ONNX Runtime', 'Web Workers', 'Node.js'],
-    featured: true,
+    featured: false,
     image: '/assets/projects/weapons.webp',
     liveDemo: 'https://weapon-threat-detection-console.vercel.app/',
     github: 'https://github.com/sidnei-almeida/weapon-threat-detection-console',
@@ -180,7 +174,7 @@ export const projects: Project[] = [
     fullDescription:
       'PM Monitor turns the AI4I 2020 predictive-maintenance dataset into a control room. Ten thousand machine readings stream in as telemetry, a rolling window of 50 steps by 7 features feeds an LSTM, and the model\'s failure probability is drawn against a 50% maintenance threshold with an elevated-risk band from 40%. Risk drivers such as tool wear, torque and temperature gap explain the score, and a maintenance card turns it into a decision. The alerts page is a proper audit trail, filterable by prediction band, ground truth and the five AI4I failure modes, while an analytics page documents the class imbalance, the sensor distributions and the LSTM cell itself. Inference runs in process on Vercel, so the browser never ships model weights.',
     category: 'Predictive ML',
-    filterCategories: ['ml', 'dashboards'],
+    filterCategories: ['industrial', 'ml'],
     tags: ['React', 'FastAPI', 'LSTM', 'TensorFlow'],
     featured: false,
     image: '/assets/projects/pm-monitor.webp',
@@ -210,7 +204,7 @@ export const projects: Project[] = [
     fullDescription:
       'An inspection bench for the MVTec bottle set, built around the question quality engineers actually ask: where exactly is the defect? A denoising convolutional autoencoder, about 1.38 million parameters trained in PyTorch, reconstructs each image; the difference between input and reconstruction becomes a category-normalized heatmap, a binary mask and up to two corner-bracket reticles over the suspicious regions. The four views sit side by side, a gauge compares the score with the 3.911 validation threshold and a timeline keeps the session history. The model was exported to ONNX and runs in the browser, and the preprocessing was ported operator by operator, from Pillow\'s bicubic resize to OpenCV\'s Gaussian blur and Otsu threshold, so results match the original Python service to the pixel.',
     category: 'Computer Vision',
-    filterCategories: ['cv', 'anomaly', 'dashboards'],
+    filterCategories: ['cv', 'industrial'],
     tags: ['React', 'PyTorch', 'FastAPI', 'OpenCV'],
     featured: false,
     image: '/assets/projects/visual_anomaly.webp',
@@ -240,7 +234,7 @@ export const projects: Project[] = [
     fullDescription:
       'PlatePulse reads Brazilian Mercosul plates in two stages. A YOLOv8 detector finds the plate in the full vehicle image, the front end crops that region and sends it to a dedicated ALPR/OCR service, and the result comes back with text, confidence and per-stage latency. The workspace offers a rail of more than 80 sample plates, drag-and-drop upload and a webcam mode with a live reticle, while separate pages cover training metrics, session analytics and the API contract. A health-gated boot and status chips keep the user informed about the Render backend, reached through a Vercel proxy.',
     category: 'Computer Vision',
-    filterCategories: ['cv', 'dashboards'],
+    filterCategories: ['cv'],
     tags: ['React', 'YOLOv8', 'FastAPI', 'OCR'],
     featured: false,
     image: '/assets/projects/license_plate.webp',
@@ -270,7 +264,7 @@ export const projects: Project[] = [
     fullDescription:
       'Corporate Signal Intelligence watches public companies the way an analyst would, but across every signal at once. Daily prices from Stooq, SEC EDGAR filing activity and quarterly revenue are scored by an Isolation Forest, and unusual combinations surface as events with a severity and a type such as price spike, filing burst or revenue shift. Each company gets an interactive timeline; click any point and Groq\'s Llama 3.3 70B writes an executive briefing with the evidence, a risk interpretation and a monitoring checklist. The model is walked in TypeScript inside Next.js route handlers, so the whole thing deploys as a single Vercel project with PostgreSQL on Neon behind it.',
     category: 'Financial Analytics',
-    filterCategories: ['financial', 'anomaly', 'dashboards'],
+    filterCategories: ['financial', 'ml'],
     tags: ['Next.js', 'FastAPI', 'Scikit-learn', 'Groq'],
     featured: false,
     image: '/assets/projects/corporate_anomaly.webp',
@@ -300,7 +294,7 @@ export const projects: Project[] = [
     fullDescription:
       'Gray Matter LABS is a research workspace with a chemistry-lab personality. Under the dark glass and the periodic-table branding sits a LangChain agent powered by Llama 3.3 70B through Groq, with arXiv search, Wikipedia lookup, DuckDuckGo live web and a Math.js calculator as tools. Conversations live in multi-session notebooks that auto-title themselves and survive reloads, and the last eight messages travel with each request so the agent keeps context. The React SPA and the Node serverless agent API ship together from one Vercel project, and the UI falls back to a mock agent when the backend is unreachable.',
     category: 'AI / Research Agent',
-    filterCategories: ['rag', 'dashboards'],
+    filterCategories: ['rag'],
     tags: ['React', 'Groq', 'arXiv', 'AI Agent'],
     featured: false,
     image: '/assets/projects/gray_matter.webp',
@@ -330,7 +324,7 @@ export const projects: Project[] = [
     fullDescription:
       'A dashboard for a PPO agent that allocates a five-stock portfolio. The policy was trained separately, exported from ONNX and reimplemented in plain TypeScript, which means no runtime dependencies, deterministic outputs that match ONNX Runtime to around 1e-8, and a full 2,516-day backtest in under 100 milliseconds. The app replays historical Stooq data as a paper-trading session, compares the agent\'s equity curve with buy and hold, and lets you switch between Conservative, Balanced and Aggressive modes that tighten or loosen the guardrails. Portfolio analytics, a policy inspector and a risk-controls page round it out. There is no live broker execution, by design.',
     category: 'Quant / RL',
-    filterCategories: ['financial', 'dashboards'],
+    filterCategories: ['financial', 'ml'],
     tags: ['Next.js', 'TypeScript', 'FastAPI', 'PPO'],
     featured: false,
     image: '/assets/projects/rl_portfolio.webp',
@@ -360,7 +354,7 @@ export const projects: Project[] = [
     fullDescription:
       'RoadVision AI covers the whole computer-vision loop for Brazilian road scenes. A custom Ultralytics YOLO model was trained to recognise four classes, traffic lights, stop signs, speed limits and crosswalks, and is served by a FastAPI service with tunable confidence, IoU and image size plus a warm-up endpoint to soften cold starts. The console lets you upload a street photo and inspect bounding boxes, labels, confidence scores and latency on an annotated frame. Weights load from the repository, the training output or a remote URL, and the service ships as a Docker image on Hugging Face Spaces.',
     category: 'Computer Vision',
-    filterCategories: ['cv', 'dashboards'],
+    filterCategories: ['cv'],
     tags: ['React', 'YOLOv8', 'FastAPI', 'OpenCV'],
     featured: false,
     image: '/assets/projects/roadsign.webp',
@@ -390,7 +384,7 @@ export const projects: Project[] = [
     fullDescription:
       'CineScope makes a recommender feel like a streaming service. You can type a title, a mood, an actor or a piece of plot; a quantized INT8 BERT model (all-MiniLM-L6-v2) embeds the query with genre, year and title anchors so similar names from different universes do not collide, and an Annoy index over about 30,000 films returns neighbours in under a millisecond. The FastAPI backend stays within 512 MB of RAM and answers in 50 to 100 ms. The React front end enriches every pick with TMDb posters, cast photos, trailers and a match score, and presents it as a featured hero plus a filterable grid.',
     category: 'ML / Recommender',
-    filterCategories: ['recommender', 'dashboards'],
+    filterCategories: ['ml'],
     tags: ['React', 'FastAPI', 'BERT', 'TMDb'],
     featured: false,
     image: '/assets/projects/mocie-recommender.webp',
@@ -420,7 +414,7 @@ export const projects: Project[] = [
     fullDescription:
       'Air-Deck lets you present a PDF with nothing but your hands. MediaPipe\'s Hand Landmarker tracks the hand in a dedicated Web Worker, a One Euro Filter smooths the pointer until the lag disappears, and a gesture state machine with confirmation windows and hysteresis makes sure one pose can never trigger another. Pinching with different fingers draws ink, rectangles, ellipses or arrows with live shape recognition; pointing drives a laser or a magnifier; a thumbs-up confirms and an open palm brings up the menu. Slides render client-side with pdf.js, recent decks are cached in IndexedDB, every action has a keyboard fallback and nothing ever leaves the machine.',
     category: 'Computer Vision / HCI',
-    filterCategories: ['cv', 'frontend'],
+    filterCategories: ['cv'],
     tags: ['React', 'TypeScript', 'MediaPipe', 'pdf.js', 'Web Workers'],
     featured: false,
     image: '/assets/projects/air-deck.webp',
@@ -457,8 +451,18 @@ export function getFeaturedProjects(): Project[] {
   return projects.filter((p) => p.featured);
 }
 
+/** Archive order: featured first, then by project number (the array order). */
 export function getAllProjects(): Project[] {
   return [...projects].sort((a, b) => Number(b.featured) - Number(a.featured));
+}
+
+/** How many projects each filter returns, computed from the data (never hardcoded). */
+export function getFilterCounts(): Record<ProjectFilter, number> {
+  const counts = { all: projects.length } as Record<ProjectFilter, number>;
+  for (const { value } of PROJECT_FILTERS) {
+    if (value !== 'all') counts[value] = projects.filter((project) => project.filterCategories.includes(value)).length;
+  }
+  return counts;
 }
 
 export function projectMatchesFilter(project: Project, filter: ProjectFilter): boolean {

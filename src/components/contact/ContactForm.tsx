@@ -1,6 +1,7 @@
 import { Send } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { profile } from '../../data/profile';
+import { services } from '../../data/services';
 import { useTranslation } from '../../i18n/useTranslation';
 
 type FormStatus = 'idle' | 'sending' | 'success' | 'error';
@@ -71,6 +72,49 @@ export function ContactForm() {
       </div>
 
       <div>
+        <label htmlFor="contact-phone" className="contact-x1-form__label">
+          {t.contactForm.phone}
+        </label>
+        <input
+          id="contact-phone"
+          type="tel"
+          name="phone"
+          autoComplete="tel"
+          placeholder={t.contactForm.phonePlaceholder}
+          className="contact-x1-form__field"
+          disabled={status === 'sending'}
+        />
+      </div>
+
+      <div>
+        <label htmlFor="contact-service" className="contact-x1-form__label">
+          {t.contactForm.service}
+        </label>
+        <select
+          id="contact-service"
+          name="service"
+          required
+          defaultValue=""
+          className="contact-x1-form__field contact-x1-form__field--select"
+          disabled={status === 'sending'}
+        >
+          <option value="" disabled>
+            {t.contactForm.servicePlaceholder}
+          </option>
+          {services.map((service, index) => {
+            const title = t.services.items[index]?.title ?? service.id;
+            // Submitted as the visible label, so the Formspree e-mail reads naturally
+            return (
+              <option key={service.id} value={title}>
+                {title}
+              </option>
+            );
+          })}
+          <option value={t.contactForm.serviceOther}>{t.contactForm.serviceOther}</option>
+        </select>
+      </div>
+
+      <div>
         <label htmlFor="contact-message" className="contact-x1-form__label">
           {t.contactForm.message}
         </label>
@@ -88,21 +132,20 @@ export function ContactForm() {
       <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between">
         <button
           type="submit"
-          className="contact-x1-form__submit h-[44px] w-full sm:w-auto"
+          className="contact-x1-form__submit h-12 w-full sm:w-auto"
           disabled={status === 'sending'}
         >
-          <span className="contact-x1-form__submit-dash" aria-hidden />
-          <Send className="h-3.5 w-3.5" strokeWidth={1.5} />
+          <Send className="h-4 w-4" strokeWidth={2} />
           {status === 'sending' ? t.contactForm.sending : t.contactForm.submit}
         </button>
 
         {status === 'success' && (
-          <p className="text-[11px] uppercase tracking-label text-accent" role="status">
+          <p className="text-[14px] font-medium text-[#15803D]" role="status">
             {t.contactForm.success}
           </p>
         )}
         {status === 'error' && (
-          <p className="text-[11px] uppercase tracking-label text-accent" role="alert">
+          <p className="text-[14px] font-medium text-[#B91C1C]" role="alert">
             {t.contactForm.error}
           </p>
         )}

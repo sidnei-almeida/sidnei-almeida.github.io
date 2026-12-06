@@ -1,0 +1,9 @@
+{
+  "name": "sidnei-site-agent",
+  "private": true,
+  "type": "module",
+  "description": "AI assistant for the site's FAQ. Deployed to Vercel by scripts/setup-groq-agent.sh.",
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { AgentWidget } from '../agent/AgentWidget';
 import { Footer } from './Footer';
 import { Navbar } from './Navbar';
 
@@ -12,6 +13,7 @@ export function PageShell({ children }: PageShellProps) {
       <Navbar />
       <main className="flex w-full flex-1 flex-col">{children}</main>
       <Footer />
+      <AgentWidget />
     </div>
   );
 }

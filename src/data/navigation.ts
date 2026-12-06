@@ -8,16 +8,17 @@ export type NavItem = {
 
 export const navItems: NavItem[] = [
   { labelKey: 'home', href: '/', isRoute: true },
-  { labelKey: 'about', href: '/#about' },
+  { labelKey: 'services', href: '/#services' },
   { labelKey: 'projects', href: '/#projects' },
-  { labelKey: 'skills', href: '/#skills' },
-  { labelKey: 'resume', href: '/resume', isRoute: true },
+  { labelKey: 'process', href: '/#process' },
+  { labelKey: 'about', href: '/#about' },
   { labelKey: 'contact', href: '/contact', isRoute: true },
 ];
 
 export const footerNav: NavItem[] = [
-  { labelKey: 'home', href: '/', isRoute: true },
+  { labelKey: 'services', href: '/#services' },
   { labelKey: 'projects', href: '/#projects' },
+  { labelKey: 'process', href: '/#process' },
   { labelKey: 'about', href: '/#about' },
   { labelKey: 'contact', href: '/contact', isRoute: true },
 ];

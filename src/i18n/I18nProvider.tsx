@@ -26,7 +26,7 @@ const OG_LOCALES: Record<Lang, string> = {
 };
 
 /** Only these paths are published as language alternates in sitemap.xml. */
-const MULTILINGUAL_PATHS = new Set(['/', '/projects', '/resume', '/contact']);
+const MULTILINGUAL_PATHS = new Set(['/', '/projects', '/contact']);
 
 function upsertMeta(selector: string, attr: 'name' | 'property', key: string, content: string) {
   let node = document.head.querySelector<HTMLMetaElement>(selector);
