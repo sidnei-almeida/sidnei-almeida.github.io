@@ -161,6 +161,12 @@
     @apply py-14 lg:py-[72px];
   }
 
+  /* Services follows the hero's logo strip directly: its rule closes the
+     strip, so it takes no top padding of its own. */
+  #home + #services > .section-pad {
+    padding-top: 0;
+  }
+
   .hero-surface,
   .page-surface {
     background-color: var(--color-bg);

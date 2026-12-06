@@ -84,46 +84,46 @@ export const labelLineVariant: Variants = {
   },
 };
 
-export const heroLeftContainer: Variants = {
-  hidden: {},
-  visible: {
-    transition: { staggerChildren: 0.1, delayChildren: 0.05 },
-  },
-};
+/**
+ * Hero entrance: one timeline, in seconds from page load, so every piece
+ * lands in order. The ribbon behind it drafts in over the same span (see
+ * INTRO in visual/flowRibbonScene.ts): grid first, then the ribbon draws
+ * from left to right while the headline rises line by line.
+ */
+export const HERO_TIMELINE = {
+  overline: 0.15,
+  title: [0.25, 0.35, 0.45],
+  body: 0.65,
+  ctas: 0.78,
+  availability: 0.88,
+  trust: 1.0,
+} as const;
 
-export const heroOverlineVariant: Variants = {
-  hidden: { opacity: 0, y: 12 },
-  visible: {
+/** Plain fade-up for a hero block; pass its start time as `custom`. */
+export const heroItemVariant: Variants = {
+  hidden: { opacity: 0, y: 14 },
+  visible: (delay: number = 0) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.8, ease: EASE_OUT },
-  },
+    transition: { duration: 0.8, ease: EASE_OUT, delay },
+  }),
 };
 
-export const heroTitleVariant: Variants = {
-  hidden: { opacity: 0, y: 16 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.9, ease: EASE_OUT, delay: 0.06 },
-  },
+/** Headline line rising out of its own mask; pass its index as `custom`. */
+export const heroTitleLineVariant: Variants = {
+  hidden: { y: '108%' },
+  visible: (index: number = 0) => ({
+    y: '0%',
+    transition: { duration: 1.1, ease: EASE_OUT, delay: HERO_TIMELINE.title[index] ?? 0 },
+  }),
 };
 
-export const heroBodyVariant: Variants = {
-  hidden: { opacity: 0, y: 16 },
+/** Fades only: the logo strip settles in place. */
+export const heroTrustVariant: Variants = {
+  hidden: { opacity: 0 },
   visible: {
     opacity: 1,
-    y: 0,
-    transition: { duration: 0.85, ease: EASE_OUT, delay: 0.14 },
-  },
-};
-
-export const heroCtaVariant: Variants = {
-  hidden: { opacity: 0, y: 12 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.8, ease: EASE_OUT, delay: 0.22 },
+    transition: { duration: 0.9, ease: EASE_OUT, delay: HERO_TIMELINE.trust },
   },
 };
 
@@ -133,13 +133,5 @@ export const heroImageVariant: Variants = {
   visible: {
     opacity: 1,
     transition: { duration: 1.1, ease: EASE_OUT, delay: 0.05 },
-  },
-};
-
-export const heroSidebarVariant: Variants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { duration: 0.8, ease: EASE_OUT, delay: 0.35 },
   },
 };

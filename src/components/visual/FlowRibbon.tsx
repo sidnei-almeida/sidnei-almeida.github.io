@@ -1,36 +1,21 @@
 import { useEffect, useRef } from 'react';
+import { drawScene, INTRO_END, REST_TIME, type Pointer } from './flowRibbonScene';
 
 /**
  * Monochrome "ribbon" of fine lines that slowly twists, over faint
  * construction lines (a circle and a grid). Drawn on a 2D canvas: no 3D
- * library. Runs at ~30 fps, pauses off screen and in hidden tabs, and draws
- * a single still frame when the visitor prefers reduced motion.
+ * library. The drawing lives in flowRibbonScene.ts; this wrapper runs it.
+ *
+ * - On load the grid and circle are drafted in and the ribbon draws itself
+ *   from left to right, timed with the hero text.
+ * - Frames are paced evenly (about 60 fps) from a clock that only runs while
+ *   the ribbon is on screen, so it never jumps after a hidden tab.
+ * - With a mouse, the ribbon leans gently towards the pointer.
+ * - Reduced motion: one still frame, no draw-in.
  */
 
-type Ribbon = {
-  lines: number;
-  /** vertical centre, as a share of the height */
-  center: number;
-  /** wave amplitude, share of the height */
-  amp: number;
-  /** ribbon half-width, share of the height */
-  width: number;
-  /** waves across the width */
-  freq: number;
-  /** twists across the width */
-  twist: number;
-  phase: number;
-  speed: number;
-  alpha: number;
-};
-
-const RIBBONS: Ribbon[] = [
-  { lines: 110, center: 0.56, amp: 0.16, width: 0.2, freq: 0.75, twist: 1.1, phase: 0.2, speed: 0.035, alpha: 0.5 },
-  { lines: 70, center: 0.5, amp: 0.22, width: 0.12, freq: 0.55, twist: 1.6, phase: 2.1, speed: 0.025, alpha: 0.3 },
-];
-
-const STEPS = 150;
-const FRAME_MS = 1000 / 30;
+const MIN_FRAME_MS = 1000 / 60 - 2;
+const MAX_STEP_S = 1 / 20;
 
 export function FlowRibbon({ className = '' }: { className?: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -42,12 +27,17 @@ export function FlowRibbon({ className = '' }: { className?: string }) {
     if (!ctx) return;
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     let width = 0;
     let height = 0;
     let frame = 0;
     let last = 0;
+    let time = 0;
+    let intro = 0;
     let visible = true;
-    const start = performance.now();
+
+    const pointer: Pointer = { x: 0, y: 0, strength: 0 };
+    const target = { x: 0, y: 0, active: false };
 
     function resize() {
       const rect = canvas!.getBoundingClientRect();
@@ -59,78 +49,62 @@ export function FlowRibbon({ className = '' }: { className?: string }) {
       ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
-    function drawConstruction() {
-      ctx!.lineWidth = 1;
-      ctx!.strokeStyle = 'rgba(255,255,255,0.07)';
-      // grid lines
-      for (const x of [0.3, 0.82]) {
-        ctx!.beginPath();
-        ctx!.moveTo(Math.round(width * x) + 0.5, 0);
-        ctx!.lineTo(Math.round(width * x) + 0.5, height);
-        ctx!.stroke();
+    function draw() {
+      if (reduceMotion) {
+        drawScene(ctx!, width, height, { time: REST_TIME, intro: Infinity });
+        return;
       }
-      ctx!.beginPath();
-      ctx!.moveTo(0, Math.round(height * 0.42) + 0.5);
-      ctx!.lineTo(width, Math.round(height * 0.42) + 0.5);
-      ctx!.stroke();
-      // circle
-      ctx!.strokeStyle = 'rgba(255,255,255,0.1)';
-      ctx!.beginPath();
-      ctx!.arc(width * 0.6, height * 0.46, Math.min(width, height) * 0.38, 0, Math.PI * 2);
-      ctx!.stroke();
+      drawScene(ctx!, width, height, { time, intro, pointer });
     }
 
-    function drawRibbon(r: Ribbon, time: number) {
-      const shift = r.phase + time * r.speed;
-      for (let l = 0; l < r.lines; l++) {
-        const k = l / (r.lines - 1) - 0.5; // -0.5 … 0.5 across the ribbon
-        const edge = Math.abs(k) * 2; // 0 centre … 1 edge
-        ctx!.beginPath();
-        for (let i = 0; i <= STEPS; i++) {
-          const t = i / STEPS;
-          const x = (t * 1.2 - 0.1) * width;
-          const wave = Math.sin(Math.PI * 2 * (r.freq * t + shift));
-          const twist = Math.cos(Math.PI * (r.twist * t + shift * 1.3));
-          const spread = r.width * (0.35 + 0.65 * (0.5 + 0.5 * Math.sin(Math.PI * (t + shift))));
-          const y = (r.center + r.amp * wave + k * spread * 2 * twist) * height;
-          if (i === 0) ctx!.moveTo(x, y);
-          else ctx!.lineTo(x, y);
-        }
-        // edges catch the light, the middle stays thin and dark
-        ctx!.strokeStyle = `rgba(255,255,255,${(0.07 + 0.6 * edge ** 4) * r.alpha})`;
-        ctx!.stroke();
-      }
-    }
-
-    function draw(now: number) {
-      const time = reduceMotion ? 0 : (now - start) / 1000;
-      ctx!.clearRect(0, 0, width, height);
-      drawConstruction();
-      ctx!.lineWidth = 0.7;
-      for (const ribbon of RIBBONS) drawRibbon(ribbon, time);
-      // fade the left edge into the page so the text stays clean
-      const fade = ctx!.createLinearGradient(0, 0, width * 0.35, 0);
-      fade.addColorStop(0, 'rgba(10,10,10,1)');
-      fade.addColorStop(1, 'rgba(10,10,10,0)');
-      ctx!.fillStyle = fade;
-      ctx!.fillRect(0, 0, width * 0.35, height);
+    function step(dt: number) {
+      time += dt;
+      if (intro < INTRO_END) intro += dt;
+      // follow the pointer with a soft, frame-rate independent lag
+      const follow = 1 - Math.exp(-dt * 2.5);
+      const fade = 1 - Math.exp(-dt * (target.active ? 1.6 : 0.9));
+      pointer.x += (target.x - pointer.x) * follow;
+      pointer.y += (target.y - pointer.y) * follow;
+      pointer.strength += ((target.active ? 1 : 0) - pointer.strength) * fade;
     }
 
     function loop(now: number) {
-      if (now - last >= FRAME_MS) {
-        last = now;
-        draw(now);
-      }
-      if (visible && !document.hidden) frame = requestAnimationFrame(loop);
+      frame = requestAnimationFrame(loop);
+      if (last && now - last < MIN_FRAME_MS) return;
+      const dt = last ? Math.min((now - last) / 1000, MAX_STEP_S) : 0;
+      last = now;
+      step(dt);
+      draw();
     }
 
     function restart() {
       cancelAnimationFrame(frame);
+      last = 0; // the clock resumes where it stopped
       if (reduceMotion) {
-        draw(performance.now());
+        draw();
         return;
       }
       if (visible && !document.hidden) frame = requestAnimationFrame(loop);
+      else draw();
+    }
+
+    function onPointerMove(event: PointerEvent) {
+      const rect = canvas!.getBoundingClientRect();
+      const x = event.clientX - rect.left;
+      const y = event.clientY - rect.top;
+      const inside = y >= 0 && y <= rect.height && event.clientX >= 0 && event.clientX <= window.innerWidth;
+      if (inside && !target.active && pointer.strength < 0.01) {
+        // start the follow from where the pointer enters, not from a corner
+        pointer.x = x;
+        pointer.y = y;
+      }
+      target.x = x;
+      target.y = y;
+      target.active = inside;
+    }
+
+    function onPointerLeave() {
+      target.active = false;
     }
 
     resize();
@@ -149,11 +123,18 @@ export function FlowRibbon({ className = '' }: { className?: string }) {
     intersectionObserver.observe(canvas);
     document.addEventListener('visibilitychange', restart);
 
+    if (finePointer && !reduceMotion) {
+      window.addEventListener('pointermove', onPointerMove, { passive: true });
+      document.documentElement.addEventListener('pointerleave', onPointerLeave);
+    }
+
     return () => {
       cancelAnimationFrame(frame);
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
       document.removeEventListener('visibilitychange', restart);
+      window.removeEventListener('pointermove', onPointerMove);
+      document.documentElement.removeEventListener('pointerleave', onPointerLeave);
     };
   }, []);
 
