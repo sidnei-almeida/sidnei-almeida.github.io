@@ -76,8 +76,38 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: 'docmind',
+    id: 'chamber-ledger',
     number: '02',
+    title: 'Chamber Ledger Public Spending Intelligence',
+    shortDescription:
+      "Where Brazil's federal deputies spend public money, told through 5.3 million expenses, a forecast and an AI you can question.",
+    fullDescription:
+      "Brazil's Chamber of Deputies publishes every expense its members charge to the public purse, but as raw yearly files that few people will ever open. Chamber Ledger turns all 5.3 million of them, from 2009 to today, into a dashboard anyone can read: who spends, on what, how it changes before an election and how one presidential term compares with another in today's money. A forecast looks three months ahead and shows its likely range next to the invoices that have already arrived. Readers can also just ask. The AI never writes SQL; it fills in a checked query form, and an answer is thrown away if it contains an amount that is not in the data. Twelve suggested questions work even when the AI is unavailable. The project covers the whole path: a Python and Polars pipeline with tests, Postgres on Neon, forecasting models compared on eight years of history, and a bilingual Next.js interface with its own brand and charts.",
+    category: 'Data Science / Public Data AI',
+    filterCategories: ['ml', 'financial'],
+    tags: ['Next.js', 'Python', 'PostgreSQL', 'Groq', 'scikit-learn'],
+    featured: true,
+    image: '/assets/projects/chamber-ledger.webp',
+    liveDemo: 'https://chamber-ledger.vercel.app/',
+    github: null,
+    stack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind', 'D3', 'AI SDK', 'Groq', 'Neon Postgres', 'Python', 'Polars', 'scikit-learn'],
+    highlights: [
+      'Pipeline cleans 5.3 million expenses, fixes inverted signs in the source and removes personal ids from supplier names.',
+      'Next-month forecast misses by 7% on average, against 13.9% for repeating the last month, tested on eight years.',
+      'AI agent answers in Portuguese or English through checked queries, and every amount is verified against the data.',
+      'Presidential terms compared month by month, adjusted for inflation and over the same number of months.',
+      'Custom animated charts, a state map, deputy profiles and a guided data story, each with a table view.',
+    ],
+    facts: [
+      { label: 'Data', value: '5.3 million expenses since 2009' },
+      { label: 'Forecast', value: '7% error one month ahead' },
+      { label: 'LLM', value: 'GPT-OSS 120B via Groq' },
+      { label: 'Database', value: 'Postgres on Neon' },
+    ],
+  },
+  {
+    id: 'docmind',
+    number: '03',
     title: 'DocMind RAG Document QA Assistant',
     shortDescription:
       'Upload PDFs and ask questions in plain language. Every answer points to the exact page it came from.',
@@ -107,7 +137,7 @@ export const projects: Project[] = [
   },
   {
     id: 'industrial-anomaly',
-    number: '03',
+    number: '04',
     title: 'Real-Time Industrial Anomaly Monitor',
     shortDescription:
       'Watches live factory sensor data and flags the wafers likely to fail before they leave the line.',
@@ -116,7 +146,7 @@ export const projects: Project[] = [
     category: 'Industrial ML',
     filterCategories: ['industrial', 'ml'],
     tags: ['Next.js', 'FastAPI', 'Keras', 'TensorFlow'],
-    featured: true,
+    featured: false,
     image: '/assets/projects/real-time-industrialk-anomaly.webp',
     liveDemo: 'https://industrial-iot-anomaly-monitor.vercel.app/',
     github: 'https://github.com/sidnei-almeida/industrial-iot-anomaly-monitor',
@@ -137,7 +167,7 @@ export const projects: Project[] = [
   },
   {
     id: 'weapon-threat-detection',
-    number: '04',
+    number: '05',
     title: 'Weapon Threat Detection Console',
     shortDescription:
       'Spots guns and knives in CCTV footage in real time, in the browser, and raises graded threat alerts.',
@@ -167,7 +197,7 @@ export const projects: Project[] = [
   },
   {
     id: 'pm-monitor',
-    number: '05',
+    number: '06',
     title: 'PM Monitor · Real-Time Predictive Maintenance',
     shortDescription:
       'Predicts machine failure from live telemetry so maintenance happens before the breakdown, not after.',
@@ -197,7 +227,7 @@ export const projects: Project[] = [
   },
   {
     id: 'visual-anomaly',
-    number: '06',
+    number: '07',
     title: 'Visual Anomaly Comparison Lab',
     shortDescription:
       'Compares a product photo with a defect-free reconstruction and highlights the flaw on a heatmap.',
@@ -227,7 +257,7 @@ export const projects: Project[] = [
   },
   {
     id: 'platepulse',
-    number: '07',
+    number: '08',
     title: 'PlatePulse Vehicle Intelligence',
     shortDescription:
       'Reads Brazilian license plates from a photo or webcam: finds the plate, reads the text, logs it.',
@@ -257,7 +287,7 @@ export const projects: Project[] = [
   },
   {
     id: 'corporate-signal',
-    number: '08',
+    number: '09',
     title: 'Corporate Signal Intelligence',
     shortDescription:
       'Flags unusual moves in public companies\' prices, filings and revenue, then writes an executive brief.',
@@ -287,7 +317,7 @@ export const projects: Project[] = [
   },
   {
     id: 'gray-matter',
-    number: '09',
+    number: '10',
     title: 'Gray Matter LABS',
     shortDescription:
       'A research assistant that searches arXiv, Wikipedia and the web and answers with sources, in a chat.',
@@ -317,7 +347,7 @@ export const projects: Project[] = [
   },
   {
     id: 'rl-portfolio',
-    number: '10',
+    number: '11',
     title: 'RL Portfolio Allocation Dashboard',
     shortDescription:
       'An RL agent that rebalances a stock portfolio, tested with paper trading and risk guardrails.',
@@ -347,7 +377,7 @@ export const projects: Project[] = [
   },
   {
     id: 'roadvision',
-    number: '11',
+    number: '12',
     title: 'RoadVision AI — YOLO Traffic Sign Detection',
     shortDescription:
       'Detects traffic lights, stop signs, speed limits and crosswalks in Brazilian street photos.',
@@ -377,7 +407,7 @@ export const projects: Project[] = [
   },
   {
     id: 'cinescope',
-    number: '12',
+    number: '13',
     title: 'CineScope Intelligence',
     shortDescription:
       'Describe a mood, actor or plot and get movie picks with trailers, cast and a match score.',
@@ -407,7 +437,7 @@ export const projects: Project[] = [
   },
   {
     id: 'air-deck',
-    number: '13',
+    number: '14',
     title: 'Air-Deck Gesture-Controlled Presentations',
     shortDescription:
       'Present any PDF with hand gestures through the webcam. No clicker, no install, nothing uploaded.',
