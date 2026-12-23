@@ -140,7 +140,7 @@ function ProjectDetailDialog({ project, onClose, onNavigate }: DialogProps) {
 
   const dialog = (
     <motion.div
-      className="fixed inset-0 z-[100] flex items-end justify-center sm:items-center sm:p-4 lg:p-8"
+      className="fixed inset-0 z-[100] flex items-end justify-center sm:items-center sm:p-4"
       variants={overlayVariants}
       initial={reduceMotion ? false : 'hidden'}
       animate="visible"
@@ -164,12 +164,12 @@ function ProjectDetailDialog({ project, onClose, onNavigate }: DialogProps) {
         initial={reduceMotion ? false : 'hidden'}
         animate="visible"
         exit="exit"
-        className="project-dialog relative flex max-h-[94dvh] w-full max-w-[1040px] flex-col overflow-y-auto overscroll-contain rounded-t-[4px] border border-line bg-panel shadow-float outline-none sm:max-h-[90dvh] sm:rounded-[4px]"
+        className="project-dialog relative flex max-h-[94dvh] w-full max-w-[1040px] flex-col overflow-y-auto overscroll-contain rounded-t-[4px] border border-line bg-panel shadow-float outline-none sm:max-h-[94dvh] lg:[@media(max-height:740px)]:max-h-[calc(100dvh-2rem)] sm:rounded-[4px]"
       >
-        {/* Header: the screenshot as a banner, then the title on the white panel */}
-        <div className="relative shrink-0">
+        {/* Header: a banner on small screens; beside the title from lg up, so the dialog fits without scrolling */}
+        <div className="relative shrink-0 lg:grid lg:grid-cols-[minmax(0,1fr)_400px]">
           {project.image && (
-            <div className="aspect-[21/8] w-full overflow-hidden bg-navy">
+            <div className="aspect-[21/8] w-full overflow-hidden bg-navy lg:order-2 lg:aspect-auto lg:h-full lg:min-h-[225px] lg:[@media(max-height:740px)]:min-h-[180px]">
               <img
                 src={project.image}
                 alt={interpolate(t.projects.screenshotAlt, { title: project.title })}
@@ -178,17 +178,50 @@ function ProjectDetailDialog({ project, onClose, onNavigate }: DialogProps) {
             </div>
           )}
 
-          <div className="px-5 pb-6 pt-7 sm:px-8 lg:px-10">
+          <div className="px-5 pb-5 pt-6 sm:px-8 lg:self-center lg:px-10 lg:[@media(max-height:740px)]:py-4">
             <p className="text-[12px] font-semibold uppercase tracking-[0.08em] text-accent">{project.category}</p>
             <h2
               id={titleId}
-              className="mt-2 max-w-[28ch] text-[clamp(1.9rem,3.4vw,2.9rem)] font-light leading-[1.05] tracking-[-0.03em] text-ink-primary"
+              className="mt-2 max-w-[28ch] text-[clamp(1.7rem,2.6vw,2.2rem)] lg:[@media(max-height:740px)]:text-[1.7rem] lg:[@media(max-height:740px)]:max-w-none font-light leading-[1.05] tracking-[-0.03em] text-ink-primary"
             >
               {project.title}
             </h2>
-            <p id={descriptionId} className="mt-3 max-w-[62ch] text-[16px] leading-[1.7] text-ink-body">
+            <p id={descriptionId} className="mt-3 max-w-[62ch] text-[15px] leading-[1.6] text-ink-body">
               {project.shortDescription}
             </p>
+
+            {(project.liveDemo || project.github) && (
+                <div className="mt-5 flex flex-wrap gap-2.5 lg:[@media(max-height:740px)]:mt-3">
+                  {project.liveDemo && (
+                    <a
+                      href={project.liveDemo}
+                      target={demoIsInternal ? undefined : '_blank'}
+                      rel={demoIsInternal ? undefined : 'noopener noreferrer'}
+                      className="group inline-flex h-10 items-center justify-between gap-3 rounded-full bg-accent px-5 type-button text-navy transition-colors hover:bg-[#FB923C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    >
+                      {t.projects.openDemo}
+                      <ArrowUpRight
+                        className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        strokeWidth={2}
+                      />
+                    </a>
+                  )}
+                  {project.github && (
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group inline-flex h-10 items-center justify-between gap-3 rounded-full border border-line-soft px-5 type-button text-ink-primary transition-colors hover:border-ink-muted hover:bg-canvas-raised focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    >
+                      <span className="flex items-center gap-2.5">
+                        <GitBranch className="h-4 w-4 text-ink-label" strokeWidth={1.75} />
+                        {t.projects.viewSource}
+                      </span>
+                      <ArrowUpRight className="h-4 w-4 text-ink-label group-hover:text-accent" strokeWidth={2} />
+                    </a>
+                  )}
+                </div>
+            )}
           </div>
 
           <button
@@ -202,21 +235,21 @@ function ProjectDetailDialog({ project, onClose, onNavigate }: DialogProps) {
         </div>
 
         {/* Body */}
-        <div className="grid flex-1 gap-8 border-t border-line px-5 py-7 sm:px-8 sm:py-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(260px,0.9fr)] lg:gap-12 lg:px-10">
+        <div className="grid flex-1 gap-6 border-t border-line px-5 py-6 sm:px-8 lg:[@media(max-height:740px)]:py-4 lg:grid-cols-[minmax(0,1.5fr)_minmax(260px,0.9fr)] lg:gap-12 lg:px-10">
           <div className="min-w-0">
             {project.fullDescription && (
               <section>
                 <DialogLabel>{t.projects.overview}</DialogLabel>
-                <p className="type-body mt-3 text-ink-body">{project.fullDescription}</p>
+                <p className="mt-2.5 text-[15px] leading-[1.6] text-ink-body">{project.fullDescription}</p>
               </section>
             )}
 
             {project.highlights.length > 0 && (
-              <section className="mt-8">
+              <section className="mt-5 lg:[@media(max-height:740px)]:mt-3.5">
                 <DialogLabel>{t.projects.highlights}</DialogLabel>
-                <ul className="mt-3 divide-y divide-line border-y border-line">
+                <ul className="mt-2.5 divide-y divide-line border-y border-line">
                   {project.highlights.map((item, i) => (
-                    <li key={i} className="flex gap-4 py-3 text-[15px] leading-relaxed text-ink-body">
+                    <li key={i} className="flex gap-4 py-2 text-[14px] leading-relaxed lg:[@media(max-height:740px)]:py-1.5 text-ink-body">
                       <span className="mt-[1px] shrink-0 text-[13px] font-semibold text-accent">
                         {String(i + 1).padStart(2, '0')}
                       </span>
@@ -228,11 +261,11 @@ function ProjectDetailDialog({ project, onClose, onNavigate }: DialogProps) {
             )}
           </div>
 
-          <aside className="min-w-0 space-y-8 lg:border-l lg:border-line lg:pl-8">
+          <aside className="min-w-0 space-y-5 lg:[@media(max-height:740px)]:space-y-2.5 lg:border-l lg:border-line lg:pl-8">
             {project.facts.length > 0 && (
               <section>
                 <DialogLabel>{t.projects.atAGlance}</DialogLabel>
-                <dl className="mt-3 space-y-3">
+                <dl className="mt-2.5 space-y-1.5">
                   {project.facts.map((fact) => (
                     <div key={fact.label} className="grid grid-cols-[96px_1fr] gap-3 text-[14px] leading-relaxed">
                       <dt className="text-ink-label">{fact.label}</dt>
@@ -251,47 +284,11 @@ function ProjectDetailDialog({ project, onClose, onNavigate }: DialogProps) {
                 ))}
               </div>
             </section>
-
-            {(project.liveDemo || project.github) && (
-              <section>
-                <DialogLabel>{t.projects.links}</DialogLabel>
-                <div className="mt-3 flex flex-col gap-2">
-                  {project.liveDemo && (
-                    <a
-                      href={project.liveDemo}
-                      target={demoIsInternal ? undefined : '_blank'}
-                      rel={demoIsInternal ? undefined : 'noopener noreferrer'}
-                      className="group inline-flex h-11 items-center justify-between gap-3 rounded-full bg-accent px-5 type-button text-navy transition-colors hover:bg-[#FB923C] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                    >
-                      {t.projects.openDemo}
-                      <ArrowUpRight
-                        className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                        strokeWidth={2}
-                      />
-                    </a>
-                  )}
-                  {project.github && (
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group inline-flex h-11 items-center justify-between gap-3 rounded-full border border-line-soft px-5 type-button text-ink-primary transition-colors hover:border-ink-muted hover:bg-canvas-raised focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                    >
-                      <span className="flex items-center gap-2.5">
-                        <GitBranch className="h-4 w-4 text-ink-label" strokeWidth={1.75} />
-                        {t.projects.viewSource}
-                      </span>
-                      <ArrowUpRight className="h-4 w-4 text-ink-label group-hover:text-accent" strokeWidth={2} />
-                    </a>
-                  )}
-                </div>
-              </section>
-            )}
           </aside>
         </div>
 
         {/* Footer: prev / next */}
-        <div className="sticky bottom-0 mt-auto flex shrink-0 items-center justify-between gap-3 border-t border-line bg-panel/95 px-5 py-3 backdrop-blur sm:px-8">
+        <div className="sticky bottom-0 mt-auto flex shrink-0 items-center justify-between gap-3 border-t border-line bg-panel/95 px-5 py-3 lg:[@media(max-height:740px)]:py-2 backdrop-blur sm:px-8">
           <NavButton project={prev} direction="prev" label={t.projects.prevProject} onNavigate={onNavigate} />
           <span className="text-[13px] font-medium text-ink-label">
             {interpolate(t.projects.counter, {
