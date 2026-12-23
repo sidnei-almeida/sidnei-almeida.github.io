@@ -89,7 +89,7 @@ export const projects: Project[] = [
     featured: true,
     image: '/assets/projects/chamber-ledger.webp',
     liveDemo: 'https://chamber-ledger.vercel.app/',
-    github: null,
+    github: 'https://github.com/sidnei-almeida/chamber-ledger',
     stack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind', 'D3', 'AI SDK', 'Groq', 'Neon Postgres', 'Python', 'Polars', 'scikit-learn'],
     highlights: [
       'Pipeline cleans 5.3 million expenses, fixes inverted signs in the source and removes personal ids from supplier names.',
