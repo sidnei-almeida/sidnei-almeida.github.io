@@ -93,7 +93,7 @@ export const projects: Project[] = [
     stack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind', 'D3', 'AI SDK', 'Groq', 'Neon Postgres', 'Python', 'Polars', 'scikit-learn'],
     highlights: [
       'Pipeline cleans 5.3 million expenses, fixes inverted signs in the source and removes personal ids from supplier names.',
-      'Next-month forecast misses by 7% on average, against 13.9% for repeating the last month, tested on eight years.',
+      'Next-month forecast misses by 7% on average, against 13% for repeating the last month, tested on eight years.',
       'AI agent answers in Portuguese or English through checked queries, and every amount is verified against the data.',
       'Presidential terms compared month by month, adjusted for inflation and over the same number of months.',
       'Custom animated charts, a state map, deputy profiles and a guided data story, each with a table view.',
