@@ -130,8 +130,36 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: 'industrial-anomaly',
+    id: 'outbreak-watch',
     number: '04',
+    title: 'Outbreak Watch RS Epidemic Forecast',
+    shortDescription:
+      'Where the next outbreaks may appear in a Brazilian state: seven diseases on one live map, forecast four weeks ahead.',
+    fullDescription:
+      'Public disease records arrive weeks late and only say what has already happened. Outbreak Watch brings seven diseases together for Rio Grande do Sul and shows where each one is likely to rise next, with alerts, history and every past forecast beside what really happened.',
+    category: 'Data Science / Public Health',
+    filterCategories: ['ml'],
+    tags: ['Next.js', 'WebGL', 'Python', 'PostgreSQL', 'scikit-learn'],
+    featured: false,
+    image: '/assets/projects/outbreak-watch.webp',
+    liveDemo: 'https://outbreak-watch-rs.vercel.app/',
+    github: 'https://github.com/sidnei-almeida/outbreak-watch-rs',
+    stack: ['Next.js 16', 'React 19', 'TypeScript', 'WebGL 2', 'D3', 'Neon Postgres', 'Python', 'Polars', 'scikit-learn', 'GitHub Actions'],
+    highlights: [
+      'Each disease has its own model, the one that did best in the test.',
+      'For dengue, 74% of outbreaks had an alert, and 62% of alerts came true.',
+      'A WebGL map and custom charts, drawn like a dot-matrix display.',
+    ],
+    facts: [
+      { label: 'Coverage', value: '7 diseases, 497 municipalities' },
+      { label: 'Forecast', value: 'Four weeks ahead, twice a week' },
+      { label: 'Models', value: 'Logistic regression, gradient boosting' },
+      { label: 'Database', value: 'Postgres on Neon' },
+    ],
+  },
+  {
+    id: 'industrial-anomaly',
+    number: '05',
     title: 'Real-Time Industrial Anomaly Monitor',
     shortDescription:
       'Watches live factory sensor data and flags the wafers likely to fail before they leave the line.',
@@ -159,7 +187,7 @@ export const projects: Project[] = [
   },
   {
     id: 'weapon-threat-detection',
-    number: '05',
+    number: '06',
     title: 'Weapon Threat Detection Console',
     shortDescription:
       'Spots guns and knives in CCTV footage in real time, in the browser, and raises graded threat alerts.',
@@ -187,7 +215,7 @@ export const projects: Project[] = [
   },
   {
     id: 'pm-monitor',
-    number: '06',
+    number: '07',
     title: 'PM Monitor · Real-Time Predictive Maintenance',
     shortDescription:
       'Predicts machine failure from live telemetry so maintenance happens before the breakdown, not after.',
@@ -215,7 +243,7 @@ export const projects: Project[] = [
   },
   {
     id: 'visual-anomaly',
-    number: '07',
+    number: '08',
     title: 'Visual Anomaly Comparison Lab',
     shortDescription:
       'Compares a product photo with a defect-free reconstruction and highlights the flaw on a heatmap.',
@@ -243,7 +271,7 @@ export const projects: Project[] = [
   },
   {
     id: 'platepulse',
-    number: '08',
+    number: '09',
     title: 'PlatePulse Vehicle Intelligence',
     shortDescription:
       'Reads Brazilian license plates from a photo or webcam: finds the plate, reads the text, logs it.',
@@ -271,7 +299,7 @@ export const projects: Project[] = [
   },
   {
     id: 'corporate-signal',
-    number: '09',
+    number: '10',
     title: 'Corporate Signal Intelligence',
     shortDescription:
       'Flags unusual moves in public companies\' prices, filings and revenue, then writes an executive brief.',
@@ -299,7 +327,7 @@ export const projects: Project[] = [
   },
   {
     id: 'gray-matter',
-    number: '10',
+    number: '11',
     title: 'Gray Matter LABS',
     shortDescription:
       'A research assistant that searches arXiv, Wikipedia and the web and answers with sources, in a chat.',
@@ -327,7 +355,7 @@ export const projects: Project[] = [
   },
   {
     id: 'rl-portfolio',
-    number: '11',
+    number: '12',
     title: 'RL Portfolio Allocation Dashboard',
     shortDescription:
       'An RL agent that rebalances a stock portfolio, tested with paper trading and risk guardrails.',
@@ -355,7 +383,7 @@ export const projects: Project[] = [
   },
   {
     id: 'roadvision',
-    number: '12',
+    number: '13',
     title: 'RoadVision AI — YOLO Traffic Sign Detection',
     shortDescription:
       'Detects traffic lights, stop signs, speed limits and crosswalks in Brazilian street photos.',
@@ -383,7 +411,7 @@ export const projects: Project[] = [
   },
   {
     id: 'cinescope',
-    number: '13',
+    number: '14',
     title: 'CineScope Intelligence',
     shortDescription:
       'Describe a mood, actor or plot and get movie picks with trailers, cast and a match score.',
@@ -411,7 +439,7 @@ export const projects: Project[] = [
   },
   {
     id: 'air-deck',
-    number: '14',
+    number: '15',
     title: 'Air-Deck Gesture-Controlled Presentations',
     shortDescription:
       'Present any PDF with hand gestures through the webcam. No clicker, no install, nothing uploaded.',
