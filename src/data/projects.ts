@@ -168,7 +168,7 @@ export const projects: Project[] = [
     category: 'Computer Vision / Security AI',
     filterCategories: ['cv'],
     tags: ['YOLOv8', 'ONNX Runtime', 'Web Workers', 'Node.js'],
-    featured: true,
+    featured: false,
     image: '/assets/projects/weapons.webp',
     liveDemo: 'https://weapon-threat-detection-console.vercel.app/',
     github: 'https://github.com/sidnei-almeida/weapon-threat-detection-console',

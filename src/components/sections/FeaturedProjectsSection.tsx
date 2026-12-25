@@ -8,13 +8,15 @@ import { LineLink } from '../ui/LineLink';
 import { SectionLabel } from '../ui/SectionLabel';
 
 /**
- * Selected work, five projects: two large ones above and three below. On a
- * tablet the first takes the whole row, so no card is left alone. The set
- * comes from the `featured` flag in data/projects.ts, in data order.
+ * Selected work: four projects in pairs, or five as two large ones above and
+ * three below. With five, the first takes a whole row on a tablet, so no card
+ * is left alone. The set comes from the `featured` flag in data/projects.ts,
+ * in data order.
  */
 export function FeaturedProjectsSection() {
   const { t } = useTranslation();
   const featured = getFeaturedProjects();
+  const five = featured.length === 5;
 
   return (
     <section id="projects" className="w-full">
@@ -45,11 +47,14 @@ export function FeaturedProjectsSection() {
           variants={cardStaggerContainer}
           className="mt-16 grid grid-cols-1 gap-x-10 gap-y-20 md:grid-cols-2 lg:mt-24 lg:grid-cols-6 lg:gap-y-24"
         >
-          {featured.map((project, i) => (
-            <div key={project.id} className={i === 0 ? 'md:col-span-2 lg:col-span-3' : i === 1 ? 'lg:col-span-3' : 'lg:col-span-2'}>
-              <FeaturedProjectCard project={project} animated size={i < 2 ? 'large' : 'default'} />
-            </div>
-          ))}
+          {featured.map((project, i) => {
+            const small = five && i > 1;
+            return (
+              <div key={project.id} className={`${five && i === 0 ? 'md:col-span-2' : ''} ${small ? 'lg:col-span-2' : 'lg:col-span-3'}`}>
+                <FeaturedProjectCard project={project} animated size={small ? 'default' : 'large'} />
+              </div>
+            );
+          })}
         </SectionReveal>
 
         <SectionReveal className="mt-16 sm:hidden">
