@@ -8,14 +8,13 @@ import { LineLink } from '../ui/LineLink';
 import { SectionLabel } from '../ui/SectionLabel';
 
 /**
- * Selected work. Everything sits on the same 12-column grid starting at the
- * page edge: header, the lead case (image 8 columns, details 4) and the
- * remaining featured projects in an even grid. The set comes from the
- * `featured` flag in data/projects.ts, in data order.
+ * Selected work, five projects: two large ones above and three below. On a
+ * tablet the first takes the whole row, so no card is left alone. The set
+ * comes from the `featured` flag in data/projects.ts, in data order.
  */
 export function FeaturedProjectsSection() {
   const { t } = useTranslation();
-  const [lead, ...rest] = getFeaturedProjects();
+  const featured = getFeaturedProjects();
 
   return (
     <section id="projects" className="w-full">
@@ -42,22 +41,16 @@ export function FeaturedProjectsSection() {
           </div>
         </SectionReveal>
 
-        {lead && (
-          <SectionReveal variants={cardStaggerContainer} className="mt-16 lg:mt-24">
-            <FeaturedProjectCard project={lead} animated layout="feature" />
-          </SectionReveal>
-        )}
-
-        {rest.length > 0 && (
-          <SectionReveal
-            variants={cardStaggerContainer}
-            className="mt-20 grid grid-cols-1 gap-x-10 gap-y-20 md:grid-cols-2 lg:mt-28"
-          >
-            {rest.map((project) => (
-              <FeaturedProjectCard key={project.id} project={project} animated />
-            ))}
-          </SectionReveal>
-        )}
+        <SectionReveal
+          variants={cardStaggerContainer}
+          className="mt-16 grid grid-cols-1 gap-x-10 gap-y-20 md:grid-cols-2 lg:mt-24 lg:grid-cols-6 lg:gap-y-24"
+        >
+          {featured.map((project, i) => (
+            <div key={project.id} className={i === 0 ? 'md:col-span-2 lg:col-span-3' : i === 1 ? 'lg:col-span-3' : 'lg:col-span-2'}>
+              <FeaturedProjectCard project={project} animated size={i < 2 ? 'large' : 'default'} />
+            </div>
+          ))}
+        </SectionReveal>
 
         <SectionReveal className="mt-16 sm:hidden">
           <motion.div variants={fadeUpItem}>
