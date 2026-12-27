@@ -59,7 +59,7 @@ export const projects: Project[] = [
     featured: true,
     image: '/assets/projects/enchentes-rs.webp',
     liveDemo: 'https://flood-watch-rs.vercel.app/',
-    github: 'https://github.com/sidnei-almeida/enchentes-rs',
+    github: 'https://github.com/sidnei-almeida/flood-watch-rs',
     stack: ['Next.js 16', 'React 19', 'TypeScript', 'WebGL 2', 'MapLibre', 'Neon Postgres', 'Python', 'Polars', 'scikit-learn', 'GitHub Actions'],
     highlights: [
       'In tests on past years, 256 of 274 floods had an alarm three hours or more before.',
