@@ -46,8 +46,36 @@ export const PROJECT_FILTERS: { value: ProjectFilter; labelKey: ProjectFilter }[
 /** Portfolio projects — live demos linked from cards */
 export const projects: Project[] = [
   {
-    id: 'enchentes-rs',
+    id: 'doqyn',
     number: '01',
+    title: 'DOQYN Document Intelligence Platform',
+    shortDescription:
+      'Companies upload contracts and documents; the AI files, classifies, signs and finds them in seconds.',
+    fullDescription:
+      'Companies drown in documents nobody can find when they matter. DOQYN reads whatever is uploaded, files it, flags deadlines and carries it through review, approval and signature. I built it solo, and it runs in production.',
+    category: 'AI SaaS / Document Intelligence',
+    filterCategories: ['rag'],
+    tags: ['React', 'TypeScript', 'Node.js', 'MongoDB', 'Redis', 'LLM / OCR', 'Docker'],
+    featured: true,
+    image: '/assets/projects/doqyn.webp',
+    liveDemo: 'https://app.doqyn.com/',
+    github: null,
+    stack: ['React', 'TypeScript', 'Node.js', 'MongoDB Atlas', 'Redis / BullMQ', 'S3 storage', 'Docker', 'nginx', 'Cloudflare', 'LLM / OCR'],
+    highlights: [
+      'OCR with a vision fallback reads PDFs, Office files, scans and video.',
+      'Questions about a document are answered with evidence from it.',
+      'Legally compliant e-signature with a full audit trail.',
+    ],
+    facts: [
+      { label: 'Role', value: 'Solo founder, full-stack' },
+      { label: 'Status', value: 'In production' },
+      { label: 'Queue', value: 'Redis / BullMQ workers' },
+      { label: 'Infra', value: 'Docker, nginx, Cloudflare' },
+    ],
+  },
+  {
+    id: 'enchentes-rs',
+    number: '02',
     title: 'Flood Watch RS River Forecast',
     shortDescription:
       'Where the rivers of a Brazilian state will flood in the next 48 hours, and what the water will reach, on one live map.',
@@ -75,7 +103,7 @@ export const projects: Project[] = [
   },
   {
     id: 'outbreak-watch',
-    number: '02',
+    number: '03',
     title: 'Outbreak Watch RS Epidemic Forecast',
     shortDescription:
       'Where the next outbreaks may appear in a Brazilian state: seven diseases on one live map, forecast four weeks ahead.',
@@ -99,34 +127,6 @@ export const projects: Project[] = [
       { label: 'Forecast', value: 'Four weeks ahead, twice a week' },
       { label: 'Models', value: 'Logistic regression, gradient boosting' },
       { label: 'Database', value: 'Postgres on Neon' },
-    ],
-  },
-  {
-    id: 'doqyn',
-    number: '03',
-    title: 'DOQYN Document Intelligence Platform',
-    shortDescription:
-      'Companies upload contracts and documents; the AI files, classifies, signs and finds them in seconds.',
-    fullDescription:
-      'Companies drown in documents nobody can find when they matter. DOQYN reads whatever is uploaded, files it, flags deadlines and carries it through review, approval and signature. I built it solo, and it runs in production.',
-    category: 'AI SaaS / Document Intelligence',
-    filterCategories: ['rag'],
-    tags: ['React', 'TypeScript', 'Node.js', 'MongoDB', 'Redis', 'LLM / OCR', 'Docker'],
-    featured: true,
-    image: '/assets/projects/doqyn.webp',
-    liveDemo: 'https://app.doqyn.com/',
-    github: null,
-    stack: ['React', 'TypeScript', 'Node.js', 'MongoDB Atlas', 'Redis / BullMQ', 'S3 storage', 'Docker', 'nginx', 'Cloudflare', 'LLM / OCR'],
-    highlights: [
-      'OCR with a vision fallback reads PDFs, Office files, scans and video.',
-      'Questions about a document are answered with evidence from it.',
-      'Legally compliant e-signature with a full audit trail.',
-    ],
-    facts: [
-      { label: 'Role', value: 'Solo founder, full-stack' },
-      { label: 'Status', value: 'In production' },
-      { label: 'Queue', value: 'Redis / BullMQ workers' },
-      { label: 'Infra', value: 'Docker, nginx, Cloudflare' },
     ],
   },
   {
