@@ -130,8 +130,36 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: 'outbreak-watch',
+    id: 'enchentes-rs',
     number: '04',
+    title: 'Enchentes RS Flood Forecast',
+    shortDescription:
+      'Where the rivers of a Brazilian state will flood in the next 48 hours, and what the water will reach, on one live map.',
+    fullDescription:
+      'River readings are public, but they say where the water is, not where it is going. Enchentes RS follows 33 places and 200 more gauges in Rio Grande do Sul, forecasts each river up to 48 hours ahead, and shows how many homes, schools and services the water may reach. It is an independent study and does not replace the Defesa Civil.',
+    category: 'Data Science / Flood Risk',
+    filterCategories: ['ml'],
+    tags: ['Next.js', 'WebGL', 'Python', 'PostgreSQL', 'scikit-learn'],
+    featured: false,
+    image: '/assets/projects/enchentes-rs.webp',
+    liveDemo: 'https://painel-enchentes-rs.vercel.app/',
+    github: 'https://github.com/sidnei-almeida/enchentes-rs',
+    stack: ['Next.js 16', 'React 19', 'TypeScript', 'WebGL 2', 'MapLibre', 'Neon Postgres', 'Python', 'Polars', 'scikit-learn', 'GitHub Actions'],
+    highlights: [
+      'In tests on past years, 256 of 274 floods had an alarm three hours or more before.',
+      'Any river can be raised on the map, and 463 past floods play hour by hour.',
+      'A silent gauge is always shown as silent, never as safe.',
+    ],
+    facts: [
+      { label: 'Coverage', value: '33 places, nine river systems' },
+      { label: 'Forecast', value: 'Up to 48 hours, every three hours' },
+      { label: 'Map', value: 'Moving water in WebGL' },
+      { label: 'Database', value: 'Postgres on Neon' },
+    ],
+  },
+  {
+    id: 'outbreak-watch',
+    number: '05',
     title: 'Outbreak Watch RS Epidemic Forecast',
     shortDescription:
       'Where the next outbreaks may appear in a Brazilian state: seven diseases on one live map, forecast four weeks ahead.',
@@ -159,7 +187,7 @@ export const projects: Project[] = [
   },
   {
     id: 'industrial-anomaly',
-    number: '05',
+    number: '06',
     title: 'Real-Time Industrial Anomaly Monitor',
     shortDescription:
       'Watches live factory sensor data and flags the wafers likely to fail before they leave the line.',
@@ -187,7 +215,7 @@ export const projects: Project[] = [
   },
   {
     id: 'weapon-threat-detection',
-    number: '06',
+    number: '07',
     title: 'Weapon Threat Detection Console',
     shortDescription:
       'Spots guns and knives in CCTV footage in real time, in the browser, and raises graded threat alerts.',
@@ -215,7 +243,7 @@ export const projects: Project[] = [
   },
   {
     id: 'pm-monitor',
-    number: '07',
+    number: '08',
     title: 'PM Monitor · Real-Time Predictive Maintenance',
     shortDescription:
       'Predicts machine failure from live telemetry so maintenance happens before the breakdown, not after.',
@@ -243,7 +271,7 @@ export const projects: Project[] = [
   },
   {
     id: 'visual-anomaly',
-    number: '08',
+    number: '09',
     title: 'Visual Anomaly Comparison Lab',
     shortDescription:
       'Compares a product photo with a defect-free reconstruction and highlights the flaw on a heatmap.',
@@ -271,7 +299,7 @@ export const projects: Project[] = [
   },
   {
     id: 'platepulse',
-    number: '09',
+    number: '10',
     title: 'PlatePulse Vehicle Intelligence',
     shortDescription:
       'Reads Brazilian license plates from a photo or webcam: finds the plate, reads the text, logs it.',
@@ -299,7 +327,7 @@ export const projects: Project[] = [
   },
   {
     id: 'corporate-signal',
-    number: '10',
+    number: '11',
     title: 'Corporate Signal Intelligence',
     shortDescription:
       'Flags unusual moves in public companies\' prices, filings and revenue, then writes an executive brief.',
@@ -327,7 +355,7 @@ export const projects: Project[] = [
   },
   {
     id: 'gray-matter',
-    number: '11',
+    number: '12',
     title: 'Gray Matter LABS',
     shortDescription:
       'A research assistant that searches arXiv, Wikipedia and the web and answers with sources, in a chat.',
@@ -355,7 +383,7 @@ export const projects: Project[] = [
   },
   {
     id: 'rl-portfolio',
-    number: '12',
+    number: '13',
     title: 'RL Portfolio Allocation Dashboard',
     shortDescription:
       'An RL agent that rebalances a stock portfolio, tested with paper trading and risk guardrails.',
@@ -383,7 +411,7 @@ export const projects: Project[] = [
   },
   {
     id: 'roadvision',
-    number: '13',
+    number: '14',
     title: 'RoadVision AI — YOLO Traffic Sign Detection',
     shortDescription:
       'Detects traffic lights, stop signs, speed limits and crosswalks in Brazilian street photos.',
@@ -411,7 +439,7 @@ export const projects: Project[] = [
   },
   {
     id: 'cinescope',
-    number: '14',
+    number: '15',
     title: 'CineScope Intelligence',
     shortDescription:
       'Describe a mood, actor or plot and get movie picks with trailers, cast and a match score.',
@@ -439,7 +467,7 @@ export const projects: Project[] = [
   },
   {
     id: 'air-deck',
-    number: '15',
+    number: '16',
     title: 'Air-Deck Gesture-Controlled Presentations',
     shortDescription:
       'Present any PDF with hand gestures through the webcam. No clicker, no install, nothing uploaded.',
