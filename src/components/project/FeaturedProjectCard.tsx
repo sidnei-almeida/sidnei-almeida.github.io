@@ -11,10 +11,10 @@ type FeaturedProjectCardProps = {
   project: Project;
   animated?: boolean;
   /**
-   * "feature": the lead case on the homepage, image (8 of 12 columns) beside
-   * an information column aligned to it. "stack": every other project.
+   * "large": the two lead cases on the homepage, with a bigger name and the
+   * whole description. "default": every other project.
    */
-  layout?: 'stack' | 'feature';
+  size?: 'default' | 'large';
 };
 
 const MAX_STACK = 4;
@@ -27,10 +27,10 @@ const ACTION_CLASS =
   'group/action inline-flex items-center gap-2 text-[14px] transition-colors duration-500 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-white';
 
 /** Image → domain → name → description → stack → actions, the same order everywhere. */
-export function FeaturedProjectCard({ project, animated = false, layout = 'stack' }: FeaturedProjectCardProps) {
+export function FeaturedProjectCard({ project, animated = false, size = 'default' }: FeaturedProjectCardProps) {
   const { t } = useTranslation();
   const { openProject } = useProjectModal();
-  const feature = layout === 'feature';
+  const large = size === 'large';
   const detailsAria = interpolate(t.projects.detailsAria, { title: project.title });
   const demoAria = interpolate(t.projects.liveDemoAria, { title: project.title });
   const demoIsInternal = project.liveDemoInternal ?? (project.liveDemo ? isInternalPath(project.liveDemo) : false);
@@ -92,35 +92,19 @@ export function FeaturedProjectCard({ project, animated = false, layout = 'stack
       <p className="type-mono text-ink-label">{project.category}</p>
       <h3
         className={`mt-4 font-light leading-[1.08] tracking-[-0.03em] text-ink-primary ${
-          feature ? 'text-[34px] sm:text-[40px] 2xl:text-[52px]' : 'text-[24px] 2xl:text-[28px]'
+          large ? 'text-[24px] lg:text-[32px] 2xl:text-[40px]' : 'text-[24px] 2xl:text-[28px]'
         }`}
       >
         {project.title}
       </h3>
-      <p className={`mt-4 text-[16px] leading-[1.65] text-ink-body ${feature ? 'max-w-[420px]' : 'line-clamp-2'}`}>
+      <p className={`mt-4 text-[16px] leading-[1.65] text-ink-body ${large ? 'max-w-[56ch]' : 'line-clamp-3'}`}>
         {project.shortDescription}
       </p>
       <p className="mt-5 text-[13px] text-ink-label">{project.tags.slice(0, MAX_STACK).join(' · ')}</p>
     </>
   );
 
-  const content = feature ? (
-    <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
-      <div className="lg:col-span-8">{image}</div>
-      {/* Information column: index at the top, details at the bottom, both aligned to the image */}
-      <div className="flex flex-col justify-between border-t border-line pt-6 lg:col-span-4">
-        <p className="type-mono flex items-center gap-3 text-ink-label">
-          <span className="text-white">{project.number}</span>
-          <span className="h-px w-8 bg-line-soft" aria-hidden />
-          {t.projects.featuredLabel}
-        </p>
-        <div className="mt-10 lg:mt-0">
-          {info}
-          <div className="mt-8 border-t border-line pt-6">{actions}</div>
-        </div>
-      </div>
-    </div>
-  ) : (
+  const content = (
     <div className="flex h-full flex-col">
       {image}
       <div className="flex flex-1 flex-col pt-7">

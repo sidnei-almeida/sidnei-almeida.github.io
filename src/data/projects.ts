@@ -46,8 +46,64 @@ export const PROJECT_FILTERS: { value: ProjectFilter; labelKey: ProjectFilter }[
 /** Portfolio projects — live demos linked from cards */
 export const projects: Project[] = [
   {
-    id: 'doqyn',
+    id: 'enchentes-rs',
     number: '01',
+    title: 'Enchentes RS Flood Forecast',
+    shortDescription:
+      'Where the rivers of a Brazilian state will flood in the next 48 hours, and what the water will reach, on one live map.',
+    fullDescription:
+      'River readings are public, but they say where the water is, not where it is going. Enchentes RS follows 33 places and 200 more gauges in Rio Grande do Sul, forecasts each river up to 48 hours ahead, and shows how many homes, schools and services the water may reach. It is an independent study and does not replace the Defesa Civil.',
+    category: 'Data Science / Flood Risk',
+    filterCategories: ['ml'],
+    tags: ['Next.js', 'WebGL', 'Python', 'PostgreSQL', 'scikit-learn'],
+    featured: true,
+    image: '/assets/projects/enchentes-rs.webp',
+    liveDemo: 'https://painel-enchentes-rs.vercel.app/',
+    github: 'https://github.com/sidnei-almeida/enchentes-rs',
+    stack: ['Next.js 16', 'React 19', 'TypeScript', 'WebGL 2', 'MapLibre', 'Neon Postgres', 'Python', 'Polars', 'scikit-learn', 'GitHub Actions'],
+    highlights: [
+      'In tests on past years, 256 of 274 floods had an alarm three hours or more before.',
+      'Any river can be raised on the map, and 463 past floods play hour by hour.',
+      'A silent gauge is always shown as silent, never as safe.',
+    ],
+    facts: [
+      { label: 'Coverage', value: '33 places, nine river systems' },
+      { label: 'Forecast', value: 'Up to 48 hours, every three hours' },
+      { label: 'Map', value: 'Moving water in WebGL' },
+      { label: 'Database', value: 'Postgres on Neon' },
+    ],
+  },
+  {
+    id: 'outbreak-watch',
+    number: '02',
+    title: 'Outbreak Watch RS Epidemic Forecast',
+    shortDescription:
+      'Where the next outbreaks may appear in a Brazilian state: seven diseases on one live map, forecast four weeks ahead.',
+    fullDescription:
+      'Public disease records arrive weeks late and only say what has already happened. Outbreak Watch brings seven diseases together for Rio Grande do Sul and shows where each one is likely to rise next, with alerts, history and every past forecast beside what really happened.',
+    category: 'Data Science / Public Health',
+    filterCategories: ['ml'],
+    tags: ['Next.js', 'WebGL', 'Python', 'PostgreSQL', 'scikit-learn'],
+    featured: true,
+    image: '/assets/projects/outbreak-watch.webp',
+    liveDemo: 'https://outbreak-watch-rs.vercel.app/',
+    github: 'https://github.com/sidnei-almeida/outbreak-watch-rs',
+    stack: ['Next.js 16', 'React 19', 'TypeScript', 'WebGL 2', 'D3', 'Neon Postgres', 'Python', 'Polars', 'scikit-learn', 'GitHub Actions'],
+    highlights: [
+      'Each disease has its own model, the one that did best in the test.',
+      'For dengue, 74% of outbreaks had an alert, and 62% of alerts came true.',
+      'A WebGL map and custom charts, drawn like a dot-matrix display.',
+    ],
+    facts: [
+      { label: 'Coverage', value: '7 diseases, 497 municipalities' },
+      { label: 'Forecast', value: 'Four weeks ahead, twice a week' },
+      { label: 'Models', value: 'Logistic regression, gradient boosting' },
+      { label: 'Database', value: 'Postgres on Neon' },
+    ],
+  },
+  {
+    id: 'doqyn',
+    number: '03',
     title: 'DOQYN Document Intelligence Platform',
     shortDescription:
       'Companies upload contracts and documents; the AI files, classifies, signs and finds them in seconds.',
@@ -75,7 +131,7 @@ export const projects: Project[] = [
   },
   {
     id: 'chamber-ledger',
-    number: '02',
+    number: '04',
     title: 'Chamber Ledger Public Spending Intelligence',
     shortDescription:
       "Where Brazil's federal deputies spend public money, told through 5.3 million expenses, a forecast and an AI you can question.",
@@ -103,7 +159,7 @@ export const projects: Project[] = [
   },
   {
     id: 'docmind',
-    number: '03',
+    number: '05',
     title: 'DocMind RAG Document QA Assistant',
     shortDescription:
       'Upload PDFs and ask questions in plain language. Every answer points to the exact page it came from.',
@@ -127,62 +183,6 @@ export const projects: Project[] = [
       { label: 'Embeddings', value: 'all-MiniLM-L6-v2' },
       { label: 'LLM', value: 'Llama 3.3 70B via Groq' },
       { label: 'Backend', value: 'FastAPI on Hugging Face Spaces' },
-    ],
-  },
-  {
-    id: 'enchentes-rs',
-    number: '04',
-    title: 'Enchentes RS Flood Forecast',
-    shortDescription:
-      'Where the rivers of a Brazilian state will flood in the next 48 hours, and what the water will reach, on one live map.',
-    fullDescription:
-      'River readings are public, but they say where the water is, not where it is going. Enchentes RS follows 33 places and 200 more gauges in Rio Grande do Sul, forecasts each river up to 48 hours ahead, and shows how many homes, schools and services the water may reach. It is an independent study and does not replace the Defesa Civil.',
-    category: 'Data Science / Flood Risk',
-    filterCategories: ['ml'],
-    tags: ['Next.js', 'WebGL', 'Python', 'PostgreSQL', 'scikit-learn'],
-    featured: false,
-    image: '/assets/projects/enchentes-rs.webp',
-    liveDemo: 'https://painel-enchentes-rs.vercel.app/',
-    github: 'https://github.com/sidnei-almeida/enchentes-rs',
-    stack: ['Next.js 16', 'React 19', 'TypeScript', 'WebGL 2', 'MapLibre', 'Neon Postgres', 'Python', 'Polars', 'scikit-learn', 'GitHub Actions'],
-    highlights: [
-      'In tests on past years, 256 of 274 floods had an alarm three hours or more before.',
-      'Any river can be raised on the map, and 463 past floods play hour by hour.',
-      'A silent gauge is always shown as silent, never as safe.',
-    ],
-    facts: [
-      { label: 'Coverage', value: '33 places, nine river systems' },
-      { label: 'Forecast', value: 'Up to 48 hours, every three hours' },
-      { label: 'Map', value: 'Moving water in WebGL' },
-      { label: 'Database', value: 'Postgres on Neon' },
-    ],
-  },
-  {
-    id: 'outbreak-watch',
-    number: '05',
-    title: 'Outbreak Watch RS Epidemic Forecast',
-    shortDescription:
-      'Where the next outbreaks may appear in a Brazilian state: seven diseases on one live map, forecast four weeks ahead.',
-    fullDescription:
-      'Public disease records arrive weeks late and only say what has already happened. Outbreak Watch brings seven diseases together for Rio Grande do Sul and shows where each one is likely to rise next, with alerts, history and every past forecast beside what really happened.',
-    category: 'Data Science / Public Health',
-    filterCategories: ['ml'],
-    tags: ['Next.js', 'WebGL', 'Python', 'PostgreSQL', 'scikit-learn'],
-    featured: false,
-    image: '/assets/projects/outbreak-watch.webp',
-    liveDemo: 'https://outbreak-watch-rs.vercel.app/',
-    github: 'https://github.com/sidnei-almeida/outbreak-watch-rs',
-    stack: ['Next.js 16', 'React 19', 'TypeScript', 'WebGL 2', 'D3', 'Neon Postgres', 'Python', 'Polars', 'scikit-learn', 'GitHub Actions'],
-    highlights: [
-      'Each disease has its own model, the one that did best in the test.',
-      'For dengue, 74% of outbreaks had an alert, and 62% of alerts came true.',
-      'A WebGL map and custom charts, drawn like a dot-matrix display.',
-    ],
-    facts: [
-      { label: 'Coverage', value: '7 diseases, 497 municipalities' },
-      { label: 'Forecast', value: 'Four weeks ahead, twice a week' },
-      { label: 'Models', value: 'Logistic regression, gradient boosting' },
-      { label: 'Database', value: 'Postgres on Neon' },
     ],
   },
   {
