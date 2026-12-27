@@ -48,17 +48,17 @@ export const projects: Project[] = [
   {
     id: 'enchentes-rs',
     number: '01',
-    title: 'Enchentes RS Flood Forecast',
+    title: 'Flood Watch RS River Forecast',
     shortDescription:
       'Where the rivers of a Brazilian state will flood in the next 48 hours, and what the water will reach, on one live map.',
     fullDescription:
-      'River readings are public, but they say where the water is, not where it is going. Enchentes RS follows 33 places and 200 more gauges in Rio Grande do Sul, forecasts each river up to 48 hours ahead, and shows how many homes, schools and services the water may reach. It is an independent study and does not replace the Defesa Civil.',
+      'River readings are public, but they say where the water is, not where it is going. Flood Watch follows 33 places and 200 more gauges in Rio Grande do Sul, forecasts each river up to 48 hours ahead, and shows how many homes, schools and services the water may reach. It is an independent study and does not replace the Defesa Civil.',
     category: 'Data Science / Flood Risk',
     filterCategories: ['ml'],
     tags: ['Next.js', 'WebGL', 'Python', 'PostgreSQL', 'scikit-learn'],
     featured: true,
     image: '/assets/projects/enchentes-rs.webp',
-    liveDemo: 'https://painel-enchentes-rs.vercel.app/',
+    liveDemo: 'https://flood-watch-rs.vercel.app/',
     github: 'https://github.com/sidnei-almeida/enchentes-rs',
     stack: ['Next.js 16', 'React 19', 'TypeScript', 'WebGL 2', 'MapLibre', 'Neon Postgres', 'Python', 'Polars', 'scikit-learn', 'GitHub Actions'],
     highlights: [
